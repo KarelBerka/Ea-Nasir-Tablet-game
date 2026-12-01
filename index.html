@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archiv Ea-nāṣira — Ur, ~1750 BCE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%23b8814c%27/%3E%3Cpolygon points=%2710,8 22,12 10,16 13,12%27 fill=%27%233b200b%27/%3E%3Cpolygon points=%2724,6 32,6 28,34%27 fill=%27%233b200b%27/%3E%3Cpolygon points=%2710,22 22,26 10,30 13,26%27 fill=%27%233b200b%27/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f6f1e7;
+      --card: #fffdf8;
+      --border: #dfd3be;
+      --foreground: #261b12;
+      --muted-foreground: #6c5a49;
+      --primary: #9a4a24;
+      --primary-foreground: #fff9f0;
+      --secondary: #efe5d3;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #171310;
+        --card: #221c17;
+        --border: #3a3027;
+        --foreground: #f4ece1;
+        --muted-foreground: #b8a898;
+        --primary: #d97a43;
+        --primary-foreground: #1b120b;
+        --secondary: #2f261f;
+        --warning: #f59e0b;
+        --error: #f87171;
+      }
+    }
+    .clay-surface {
+      background:
+        radial-gradient(circle at var(--lamp-x, 22%) var(--lamp-y, 28%), rgba(255, 232, 185, 0.34) 0%, rgba(255, 200, 120, 0.08) 42%, rgba(45, 24, 10, 0.28) 100%),
+        linear-gradient(145deg, #c99a6b 0%, #b58254 48%, #9b6a3f 100%);
+      box-shadow:
+        inset 3px 3px 8px rgba(255, 228, 186, 0.35),
+        inset -5px -6px 14px rgba(58, 32, 12, 0.48),
+        0 10px 26px rgba(0, 0, 0, 0.24);
+      border: 2px solid #7d522d;
+      border-radius: 22px 26px 24px 20px / 26px 22px 28px 24px;
+      position: relative;
+      user-select: none;
+    }
+
+    .clay-grain {
+      background-image:
+        radial-gradient(rgba(62, 34, 12, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(255, 236, 204, 0.14) 1px, transparent 0);
+      background-size: 17px 17px, 23px 23px;
+      background-position: 0 0, 9px 11px;
+    }
+
+    .sign-tile {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      cursor: pointer;
+    }
+
+    .sign-tile:hover {
+      transform: translateY(-1px);
+      background-color: rgba(255, 236, 198, 0.18);
+    }
+
+    .sign-tile.selected {
+      outline: 2.5px solid #fff3c4;
+      background-color: rgba(255, 236, 198, 0.24);
+      box-shadow: 0 0 0 4px rgba(125, 62, 18, 0.35);
+    }
+
+    .sign-tile.unlocked-pulse {
+      animation: unlockPop 0.55s ease;
+    }
+
+    @keyframes unlockPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.09); box-shadow: 0 0 18px rgba(255, 226, 130, 0.75); }
+      100% { transform: scale(1); }
+    }
+
+    .flip-scene {
+      perspective: 1100px;
+    }
+
+    .flip-card {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card.is-flipped .flip-front {
+      pointer-events: none;
+    }
+
+    .flip-card:not(.is-flipped) .flip-back {
+      pointer-events: none;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      position: absolute;
+      inset: 0;
+    }
+
+    canvas.clay-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 18px;
+    }
+
+    .tab-strip::-webkit-scrollbar {
+      height: 4px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #c9925c, #8c572b); border: 1.5px solid #6b3e1b;">
+            <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+              <polygon points="10,8 22,12 10,16 13,12" fill="#3b200b"/>
+              <polygon points="24,6 32,6 28,34" fill="#3b200b"/>
+              <polygon points="10,22 22,26 10,30 13,26" fill="#3b200b"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="app-title" class="text-base sm:text-lg font-bold leading-tight truncate"></h1>
+            <p id="app-subtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <!-- Language Switcher -->
+          <div id="lang-switcher" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5" role="group" aria-label="Language"></div>
+
+          <div id="karma-badge" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium flex items-center gap-1.5">
+            <span id="karma-icon">⚖️</span>
+            <span id="karma-label"></span>
+          </div>
+          <button id="toggle-notebook-btn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-medium flex items-center gap-1.5 transition">
+            <span id="notebook-btn-label"></span>
+            <span id="notebook-count" class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-xs">0/15</span>
+          </button>
+          <button id="sound-toggle-btn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-medium transition"></button>
+        </div>
+      </div>
+
+      <!-- Mission Stepper -->
+      <nav id="mission-nav" class="tab-strip flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs" aria-label="Missions"></nav>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Primary Play Area -->
+      <main id="play-area" class="lg:col-span-8 space-y-4 min-w-0">
+        <!-- Character Dialogue Card -->
+        <section id="dialogue-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex items-start gap-3">
+          <div id="speaker-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl shrink-0 overflow-hidden border border-[var(--border)]"></div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="speaker-name" class="text-sm font-bold"></span>
+              <span id="mission-tag" class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]"></span>
+            </div>
+            <p id="dialogue-text" class="text-sm leading-relaxed"></p>
+            <p id="dialogue-sub" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+        </section>
+
+        <!-- Dynamic Stage Container -->
+        <section id="stage-container" class="space-y-4"></section>
+      </main>
+
+      <!-- Side Inspector & Scribe's Notebook -->
+      <aside class="lg:col-span-4 space-y-4 min-w-0">
+        <!-- Sign Inspector / Deduction Box -->
+        <section id="inspector-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="inspector-title" class="text-sm font-bold"></h2>
+            <span id="inspector-status" class="text-xs text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="inspector-body" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+        </section>
+
+        <!-- Scribe's Lexicon Panel -->
+        <section id="notebook-panel" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="notebook-title" class="text-sm font-bold"></h2>
+            <span id="notebook-progress-text" class="text-xs text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="notebook-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobile Notebook Modal -->
+  <div id="notebook-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="p-3.5 border-b border-[var(--border)] flex items-center justify-between">
+        <h2 id="modal-notebook-title" class="text-sm font-bold"></h2>
+        <button id="close-modal-btn" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)]"></button>
+      </div>
+      <div id="modal-notebook-grid" class="p-3.5 overflow-y-auto grid grid-cols-2 gap-2"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TRANSLATIONS (CS, EN, DE, FR)
+    // =========================================================================
+    const LANGS = [
+      { code: 'cs', label: 'CS', name: 'Čeština' },
+      { code: 'en', label: 'EN', name: 'English' },
+      { code: 'de', label: 'DE', name: 'Deutsch' },
+      { code: 'fr', label: 'FR', name: 'Français' }
+    ];
+
+    const I18N = {
+      cs: {
+        appTitle: 'Archiv Ea-nāṣira',
+        appSubtitle: 'Ur, ~1750 př. n. l. · Interaktivní škola klínového písma',
+        notebookBtn: '📖 Zápisník',
+        notebookTitle: '📖 Písařův zápisník',
+        notebookModalTitle: '📖 Písařův zápisník (Klínový slovník)',
+        notebookProgress: (a, b) => `${a} z ${b} znaků`,
+        close: 'Zavřít',
+        soundOn: '🔊 Zvuk',
+        soundOff: '🔇 Zvuk',
+        inspectorTitle: '🔍 Lupa písaře',
+        inspectorIdleStatus: 'Klepni na znak',
+        inspectorIdleBody: 'Klepni na jakýkoliv klínový znak na hliněné tabulce. Podle tvaru klínů a kontextu odemkneš jeho čtení do svého zápisníku.',
+        inspectorUnlocked: '✓ Odemčeno',
+        inspectorLocked: '❓ K rozluštění',
+        unknownSign: 'Neznámý znak',
+        readingLabel: 'Čtení:',
+        categoryLabel: 'Kategorie:',
+        fromRealUr: 'Ze skutečného Uru:',
+        hintLabel: 'Nápověda:',
+        whatDoesItMean: 'Co tenhle znak znamená?',
+        wrongGuess: 'Ea-nāṣir: „Takhle bych zkrachoval do úterý! Zkus to ještě jednou.“',
+        karmaHonest: (k) => `Poctivý písař (+${k})`,
+        karmaScam: (k) => `Šejdířův parťák (${k})`,
+        karmaGood: (k) => `Slušný učedník (+${k})`,
+        karmaShady: (k) => `Kreativní účetní (${k})`,
+        karmaNeutral: 'Nový učedník',
+        missions: {
+          0: '1. Účtenka',
+          1: '2. Hlavička',
+          2: '3. Rákos',
+          3: '4. Zákazníci',
+          4: '5. Nanni',
+          5: '🏆 Vysvědčení',
+          6: '🎨 Pískoviště'
+        },
+        lampAngle: '🪔 Směr lampy',
+        lampElev: '📐 Výška světla',
+        lampFlatTip: '⚠️ Světlo svítí moc shora — stáhni posuvník „Výška světla“ doleva pro šikmé světlo!',
+        lampGoodTip: '✨ Šikmé světlo olejové lampy krásně zvýrazňuje hloubku klínů.',
+        // Mission 0
+        m0Speaker: 'Ea-nāṣir (obchodník s „prvotřídní“ mědí)',
+        m0Tag: 'Mise 1 / 5 · Čísla a měď',
+        m0Text: '„Vítej v mém domě, učedníku! Posílám Nannimu parádních 23 min mědi. Zkontroluj účtenku a dej mi razítko. A nesviť na to moc z boku, nebo… vlastně jo, posuň si olejovou lampu, ať vůbec něco přečteš!“',
+        m0Sub: 'Tip: Stáhni „Výšku světla“ doleva a klepnutím rozlušti 4 znaky na účtence.',
+        m0HeaderL: 'ÚČTENKA #UR-1750-A',
+        m0HeaderR: 'Klepni na klíny',
+        m0AllUnlocked: '✅ Všechny znaky přečteny! Sečti horní řádek (10 + 1 + 1 + 1) a rozhodni níže.',
+        m0NeedUnlock: '🔎 Rozlušti znaky v pravém panelu (klepni postupně na každý z nich).',
+        m0VerdictTitle: '⚖️ Tvůj verdikt k dodávce',
+        m0Claim: 'Ea-nāṣir tvrdí: 23 min mědi',
+        m0OptHonest: '📢 „Šéfe, je tu jen <strong>13 min</strong> mědi! Chybí 10!“',
+        m0OptHonestSub: 'Poctivý písař',
+        m0OptScam: '😉 „Jasně, 23 min, schvaluji a mlčím.“',
+        m0OptScamSub: 'Pomoc šejdířovi',
+        m0OptWrong: '🍺 „Podle mě jsou to 4 sudy piva.“',
+        m0OptWrongSub: 'Tip naslepo',
+        m0FbWrong: '❌ <strong>Gimil-Sin:</strong> „Pivo bych bral, ale tady je opravdu měď (<code>URUDU</code>)! Zkus sečíst jednu desítku (<code>U</code>) a tři jedničky (<code>DIŠ</code>).“',
+        m0FbHonest: '✅ <strong>Přesně tak — 13 min mědi!</strong> Ea-nāṣir zamrká: <em>„Ale no tak, 13, 23… deset min sem, deset min tam, to se na moři ztratí!“</em>',
+        m0FbScam: '😏 <strong>Ea-nāṣir tě poplácá po zádech:</strong> <em>„Konečně písař s obchodním duchem! (I když oba víme, že na hlíně je jen <strong>13 min</strong>.)“</em>',
+        m0NextBtn: 'Pokračovat na Misi 2 →',
+        // Mission 1
+        m1Speaker: 'Gimil-Sin (vyčerpaný posel)',
+        m1Tag: 'Mise 2 / 5 · Šablona starobabylonského dopisu',
+        m1Text: '„Puff… nesu čerstvý dopis z města! Ea-nāṣir mi zakázal číst poštu, ale prý má každý babylonský dopis úplně stejné tři řádky na začátku. Rozluštíš je, abychom věděli, kdo to posílá?“',
+        m1Sub: 'Klepni na znaky na tabulce a pak správně přiřaď strukturu hlavičky.',
+        m1HeaderL: 'DOPIS #UR-1750-B (HLAVIČKA)',
+        m1HeaderR: '3 standardní řádky',
+        lineLbl: (n) => `Řádek ${n}`,
+        m1QuizTitle: '📬 Přelož hlavičku dopisu',
+        m1Q1: '1. Komu je dopis? (a-na)',
+        m1Q2: '2. Co říká qí-bí-ma?',
+        m1Q3: '3. Od koho je? (um-ma)',
+        choosePh: '— vyber —',
+        m1A1Ea: 'Ea-nāṣirovi',
+        m1A1Na: 'Nannimu',
+        m1A1Kg: 'Králi v Larse',
+        m1A2Speak: '„Promluv:“ (přečti nahlas)',
+        m1A2Pay: '„Zaplať úrok:“',
+        m1A2Burn: '„Spal tabulku:“',
+        m1A3Na: 'Od Nanniho',
+        m1A3Ea: 'Od Ea-nāṣira',
+        m1A3Gi: 'Od Gimil-Sina',
+        m1CheckBtn: 'Ověřit hlavičku',
+        m1Tip: 'Tip: Znaky si můžeš nejdřív odemknout klepnutím na hlínu.',
+        m1FbOk: '✅ <strong>Výborně!</strong> Právě jsi přečetl autentickou úvodní formuli starobabylonských dopisů: <em>„Pro Ea-nāṣira promluv: Takto praví Nanni…“</em> Gimil-Sin se zachvěje: „Zase Nanni! Ten určitě nepíše přání k narozeninám.“',
+        m1FbErr: '❌ Něco v hlavičce nesedí. Klepni na jednotlivé znaky na tabulce a odemkni si <code>a-na</code> (komu), <code>qí-bí-ma</code> (promluv) a <code>um-ma</code> (od koho).',
+        m1NextBtn: 'Pokračovat na Misi 3 (Rákos) →',
+        // Mission 2
+        m2Speaker: 'Ea-nāṣir (podává ti čerstvou hlínu a seříznutý rákos)',
+        m2Tag: 'Mise 3 / 5 · Psaní rákosem do hlíny',
+        m2Text: '„Rychle, než Nanniho posel odejde! Vytlač na tuhle vlhkou tabulku potvrzení. V pytli je 12 min mědi — tedy 1× desítka (šipka) a 2× jednička (svislý klín). A nebo… kdybys tam ‚omylem‘ dal 22, dám ti prémie!“',
+        m2Sub: 'Klepni pro úhlový klín (10) nebo táhni prstem/myší dolů pro svislý klín (1)!',
+        m2PadTitle: '🪶 Vlhké hliněné plátno (prst / stylus / myš)',
+        m2Readout: (tot, w, v) => `Přečteno z hlíny: <strong>${tot}</strong> (${w}× desítka, ${v}× jednička)`,
+        m2CanvasPh: 'Klepni (10) nebo táhni dolů (1) a napiš číslo 12 do vlhké hlíny…',
+        quickStamp: 'Rychlý vryp:',
+        stampW: '◣ Úhlový (10)',
+        stampV: '▼ Svislý (1)',
+        undo: '↩ Zpět',
+        clearClay: '🧽 Uhladit hlínu',
+        submitClay: (tot) => `🔥 Odeslat tabulku (${tot})`,
+        m2GestureTip: '💡 <strong>Gesta na hlíně:</strong> Krátké <strong>klepnutí</strong> = úhlový klín (10). <strong>Táhnutí shora dolů</strong> = svislý klín (1).',
+        m2Fb12: '✅ <strong>Čistá práce: přesně 12!</strong> (1× <code>U</code> + 2× <code>DIŠ</code>). Gimil-Sin si ulehčeně oddychne, Ea-nāṣir otráveně brblá: <em>„Poctiví písaři zničí ekonomiku celého Uru…“</em>',
+        m2Fb22: '🪙 <strong>Ea-nāṣir září štěstím!</strong> <em>„22! Takhle se dělá byznys! Nanni si ničeho nevšimne… tedy doufám.“</em> (Spoiler: Nanni si všimne. Hodně.)',
+        m2Fb0: '😅 Poslat prázdnou hliněnou placku je sice odvážný minimalismus, ale zkus vytlačit <strong>12</strong> (1× úhlový + 2× svislý klín) nebo <strong>22</strong>!',
+        m2FbOther: (v) => `🤔 Na tabulce je teď <strong>${v}</strong>. Potřebuješ napsat <strong>12</strong> (poctivě: 1× šipka + 2× svislý) nebo <strong>22</strong> (pro Ea-nāṣira). Použij „Zpět“ nebo „Uhladit hlínu“.`,
+        m2NextBtn: 'Mise 4: Přepážka naštvaných zákazníků →',
+        // Mission 3 (NEW: ANGRY CUSTOMERS!)
+        mcTag: 'Mise 4 / 5 · Nápor naštvaných zákazníků',
+        mcQueueTitle: '🔥 Fronta před Ea-nāṣirovým domem (skuteční zákazníci z Uru!)',
+        mcProgress: (done) => `Vyřízeno: ${done} / 3`,
+        mcChooseStamp: '📮 Přečti tabulku a rozhodni, jak zákazníka vyřídíš:',
+        mcAllDoneBanner: '🎉 <strong>Všichni 3 rozčilení zákazníci vyřízeni!</strong> Ale počkej… u dveří dupou těžké sandály. Přichází finální boss všech reklamací: <strong>NANNI!</strong>',
+        mcNextBtn: 'Finále: Nanniho slavný dopis →',
+        mcWrongReading: '❌ Takhle to na tabulce nestojí! Klepni na neznámé klínové znaky a rozlušti je v lupě.',
+        customers: {
+          imgursin: {
+            tab: 'Imgur-Sin',
+            speaker: 'Imgur-Sin (skutečná tabulka UET 5 5)',
+            text: '„Ea-nāṣire! Přísahám při měsíčním bohu Sînovi! Už jsem ti dávno zaplatil stříbrem — tak koukej mému poslovi konečně vydat kvalitní měď a nebuď drzý!“',
+            sub: 'Odemkni hvězdu DINGIR (bůh) a znak KÙ.BABBAR (stříbro), pak rozhodni o reklamaci.',
+            tabletHeader: 'DOPIS UET 5 5 · IMGUR-SÎN',
+            tabletNote: 'Jméno Imgur-Sîn obsahuje božský determinativ DINGIR (bůh měsíce Sîn).',
+            opts: [
+              { id: 'honest', label: '⚖️ „Zaplatil stříbrem (KÙ.BABBAR) — vydat dobrou měď!“', sub: 'Poctivé vyřízení (+1 karma)', fb: '✅ <strong>Imgur-Sin kývne:</strong> <em>„Konečně tu někdo umí číst účty!“</em> Ea-nāṣir škemrá: <em>„Ale to stříbro jsem už utratil za datlové víno…“</em>' },
+              { id: 'scam', label: '😏 „Tvoje stříbro se ‚ztratilo v chrámovém účetnictví‘, přijď za měsíc.“', sub: 'Ea-nāṣirova výmluva (-1 karma)', fb: '🪙 <strong>Ea-nāṣir tleská:</strong> <em>„Krásná výmluva! KÙ.BABBAR (stříbro) se vždycky hodí — hlavně v mojí kapse.“</em> Imgur-Sin odchází a bručí kletby.' },
+              { id: 'wrong', label: '🐴 „Píšeš, že nám daruješ dva osly, děkujeme!“', sub: 'Špatné přečtení' }
+            ]
+          },
+          arbituram: {
+            tab: 'Arbituram',
+            speaker: 'Arbituram (skutečná tabulka UET 5 7)',
+            text: '„Už měsíce čekám jako trouba! Můj posel u tebe byl třikrát a pokaždé se vrátil s prázdnou! Kde je mých 20 min mědi?!“',
+            sub: 'Odemkni nový znak SUM (dát / dodat) a spoj ho se záporem NU!',
+            tabletHeader: 'DOPIS UET 5 7 · ARBITURAM',
+            tabletNote: 'Dvě šipky U + U = 20. Co znamená NU + SUM na spodním řádku?',
+            opts: [
+              { id: 'honest', label: '📦 „20 min mědi NE-dodáno (NU SUM) — okamžitě expedovat!“', sub: 'Poctivé vyřízení (+1 karma)', fb: '✅ <strong>Arbituram si oddychne:</strong> <em>„20 min mědi konečně na cestě! Snad v ní tentokrát nebude polovina písku.“</em>' },
+              { id: 'scam', label: '😏 „Zákazník si prý objednal jen ‚duchovní měď‘ — zamítnuto.“', sub: 'Ea-nāṣirova výmluva (-1 karma)', fb: '🪙 <strong>Ea-nāṣir se směje:</strong> <em>„Přesně! 20 min nedodáno (NU SUM), 20 min ušetřeno! Šoupni jeho tabulku dozadu k ostatním.“</em>' },
+              { id: 'wrong', label: '✅ „Píšeš, že jsi dostal 2 miny a jsi moc spokojený!“', sub: 'Špatné přečtení' }
+            ]
+          },
+          niggananna: {
+            tab: 'Nigga-Nanna',
+            speaker: 'Nigga-Nanna (posel z Dilmunu, UET 5 6)',
+            text: '„Plul jsem v bouři až z ostrova Dilmun, nesu ti tuhle tabulku a ty mi podstrčíš zelený rozpadající se šutr?! Tohle je urážka celého cechu dilmunských kupců!“',
+            sub: 'Odemkni znak DILMUN.KI (s koncovkou KI pro město/zemi!) a přečti stížnost.',
+            tabletHeader: 'STÍŽNOST · NIGGA-NANNA',
+            tabletNote: 'Poznáváš na konci znaku DILMUN.KI ten samý kosočtverec KI jako v qí-bí-ma?',
+            opts: [
+              { id: 'honest', label: '🏝️ „Měď z Dilmunu (DILMUN.KI) je nekvalitní (NU DÙG) — vyměnit!“', sub: 'Poctivé vyřízení (+1 karma)', fb: '✅ <strong>Nigga-Nanna uznale pokývá:</strong> <em>„Konečně někdo pozná pravou dilmunskou měď od balvanu!“</em>' },
+              { id: 'scam', label: '😏 „Ta zelená barva je exkluzivní ‚dilmunská patina‘, příplatek 2 šekely!“', sub: 'Ea-nāṣirova výmluva (-1 karma)', fb: '🪙 <strong>Ea-nāṣir si utírá slzu dojetím:</strong> <em>„Marketingový génius! Dilmunská patina! To si musím zapsat na hlínu!“</em>' },
+              { id: 'wrong', label: '🌊 „Chválíš pěkné počasí na ostrově Dilmun!“', sub: 'Špatné přečtení' }
+            ]
+          }
+        },
+        // Mission 4 (FINALE: NANNI)
+        m4Speaker: 'Nanniho legendární stížnost (BM 131236, ~1750 př. n. l.)',
+        m4Tag: 'FINÁLE · 5 / 5 · Slavná tabulka z Britského muzea',
+        m4Text: '„Kdo si vůbec myslíš, že jsem, že se ke mně takhle chováš?! Poslal jsem posla přes nepřátelské území a ty mu ukážeš hromadu šrotu a řekneš: BER NEBO NECH BÝT!!“',
+        m4Sub: 'Otoč tabulku na RUB, zkontroluj znaky URUDU NU DÙG a rozhodni o jejím historickém osudu!',
+        m4Viewing: 'Právě prohlížíš:',
+        m4FrontLbl: 'LÍC tabulky (úvod dopisu BM 131236)',
+        m4BackLbl: 'RUB tabulky (jádro stížnosti)',
+        m4FlipToBack: '🔄 Otočit tabulku (na rub)',
+        m4FlipToFront: '🔄 Otočit tabulku (na líc)',
+        m4FrontTagL: 'BM 131236 · LÍC (řádky 1–3)',
+        m4FrontTagR: 'Ur, ~1750 př. n. l.',
+        m4FrontHint: '👉 Otoč tabulku tlačítkem výše a přečti si na rubu, co Nanni píše o mědi!',
+        m4BackTagL: 'BM 131236 · RUB (klíčový verdikt)',
+        m4BackTagR: 'Rozlušti celý verdikt!',
+        m4BackQuote: '„Odteď už od tebe v mém domě žádnou měď nepřijmu, která nebude dobrá — každý ingot si prohlédnu na svém vlastním dvoře!“',
+        m4QuizTitle: '🏛️ Rozlušti celý verdikt a zařaď tabulku',
+        m4Q1: 'Co říká rub tabulky (<code>URUDU NU DÙG</code>)?',
+        m4Q1Ph: '— vyber překlad —',
+        m4Q1Bad: '„Měď NE-dobrá!“ (nekvalitní měď)',
+        m4Q1Good: '„Měď je výborná, chci víc!“',
+        m4Q1Silver: '„Stříbro se ztratilo v řece.“',
+        m4Q2: 'Kam tabulku zařadíš?',
+        m4Q2Ph: '— rozhodni osud tabulky —',
+        m4Q2Room: '🔥 Do tajné „Místnosti stížností“ (historický konec)',
+        m4Q2Refund: '⚖️ Přinutit Ea-nāṣira vrátit Nannimu stříbro',
+        m4FinishBtn: 'Zapečetit finální verdikt',
+        m4FbErrVerdict: '❌ Zkus otočit tabulku na RUB a klepnout na znaky vedle mědi: <code>NU</code> (zápor) a <code>DÙG</code> (dobrý).',
+        m4FbErrAction: '👉 Vyber ještě, kam tabulku zařadíš!',
+        // Epilogue
+        epiTitleHonest: '🏛️ Ctihodný písař královského Uru',
+        epiTitleScam: '🪙 Dvorní falšovatel měděné mafie',
+        epiTitleMid: '📜 Mazaný písař na volné noze',
+        epiTag: 'Kampaň dokončena!',
+        epiTextGood: '„Díky tvému bystrému oku se pravda o té podřadné mědi konečně dostala na světlo. Já, Imgur-Sin i Arbituram ti děkujeme — v mém obchodě máš vždycky dveře otevřené!“',
+        epiTextBad: '„Výborná práce, parťáku! Nanni, Arbituram i Imgur-Sin skončili v zadní místnosti. Co by se tak mohlo stát — leda by dům vyhořel a všechny ty stížnosti se vypálily na věčnost, haha!“',
+        epiSub: (a, b) => `Odemčeno znaků v zápisníku: ${a} z ${b}`,
+        epiCardTitle: '🏆 Vysvědčení písaře z Uru',
+        epiCardSub: 'Skutečný příběh domu č. 1 Old Street a tabulky BM 131236',
+        epiP1: '<strong>Právě ses naučil 15 základních prvků skutečného starobabylonského klínového písma!</strong> Od čísel <code>DIŠ</code> a <code>U</code> přes dopisní formuli <code>a-na / qí-bí-ma / um-ma</code>, božskou hvězdu <code>DINGIR</code>, ostrov <code>DILMUN.KI</code> až po <code>KÙ.BABBAR</code> (stříbro), <code>SUM</code> (dát) a legendární <code>URUDU NU DÙG</code>.',
+        epiP2: '🏺 <strong>Proč se stížnosti Nanniho, Imgur-Sina a Arbiturama dochovaly 3750 let?</strong> Archeolog sir Leonard Woolley vykopal Ea-nāṣirův dům v Uru ve 20. letech 20. století. Dům pravděpodobně vyhořel — a žár vypálil syrové hliněné reklamace v jeho „archivu“ na odolnou keramiku. Dnes si Nanniho tabulku můžeš prohlédnout v Britském muzeu (BM 131236).',
+        epiGoSandbox: '🎨 Otevřít Volnou hlínu (Pískoviště)',
+        epiReplay: '🔁 Hrát znovu od 1. mise',
+        // Sandbox
+        sbSpeaker: 'Klínové pískoviště (Volná hlína)',
+        sbTag: 'Volný režim · Stylus & Světlo',
+        sbText: '„Tady máš čerstvou placku nejlepší eufratské hlíny! Piš prstem, stylusem nebo myší — směr tahu automaticky vybere správný klín. Pak zkus zahýbat olejovou lampou a sleduj stíny!“',
+        sbSub: 'Táhni dolů = svislý klín · doprava = vodorovný · šikmo = šikmý · krátké klepnutí = úhlový klín (10).',
+        sbModeLbl: 'Režim rákosu:',
+        sbTools: { auto: '✨ Auto (gesta)', V: '▼ Svislý', H: '▶ Vodorovný', W: '◣ Úhlový', D: '↘ Šikmý' },
+        sbCount: (n, val) => `Klínů: ${n} (číselně: ${val})`,
+        sbCanvasPh: 'Klepni nebo táhni prstem / myší a vtiskni své první klíny…',
+        sbTip: 'Zkus napsat třeba hvězdu <strong>DINGIR</strong> (svislý + vodorovný + šikmé) nebo <strong>DÙG</strong> (4 úhlové do kosočtverce)!'
+      },
+
+      en: {
+        appTitle: 'The Archive of Ea-nāṣir',
+        appSubtitle: 'Ur, ~1750 BCE · Interactive Cuneiform School',
+        notebookBtn: '📖 Notebook',
+        notebookTitle: '📖 Scribe’s Notebook',
+        notebookModalTitle: '📖 Scribe’s Notebook (Cuneiform Lexicon)',
+        notebookProgress: (a, b) => `${a} of ${b} signs`,
+        close: 'Close',
+        soundOn: '🔊 Sound',
+        soundOff: '🔇 Sound',
+        inspectorTitle: '🔍 Scribe’s Loupe',
+        inspectorIdleStatus: 'Tap a sign',
+        inspectorIdleBody: 'Tap any cuneiform sign on the clay tablet. Use the wedge shapes and context to unlock its reading in your notebook.',
+        inspectorUnlocked: '✓ Unlocked',
+        inspectorLocked: '❓ Undeciphered',
+        unknownSign: 'Unknown sign',
+        readingLabel: 'Reading:',
+        categoryLabel: 'Category:',
+        fromRealUr: 'From ancient Ur:',
+        hintLabel: 'Clue:',
+        whatDoesItMean: 'What does this sign mean?',
+        wrongGuess: 'Ea-nāṣir: “I’d go bankrupt by Tuesday with that reading! Try again.”',
+        karmaHonest: (k) => `Honest Scribe (+${k})`,
+        karmaScam: (k) => `Con-Man’s Sidekick (${k})`,
+        karmaGood: (k) => `Decent Apprentice (+${k})`,
+        karmaShady: (k) => `Creative Accountant (${k})`,
+        karmaNeutral: 'New Apprentice',
+        missions: {
+          0: '1. Receipt',
+          1: '2. Header',
+          2: '3. Stylus',
+          3: '4. Customers',
+          4: '5. Nanni',
+          5: '🏆 Diploma',
+          6: '🎨 Sandbox'
+        },
+        lampAngle: '🪔 Lamp angle',
+        lampElev: '📐 Light height',
+        lampFlatTip: '⚠️ Overhead light flattens the clay — slide “Light height” left for raking light!',
+        lampGoodTip: '✨ Raking oil-lamp light makes the pressed wedges pop in crisp relief.',
+        m0Speaker: 'Ea-nāṣir (purveyor of “finest” copper)',
+        m0Tag: 'Mission 1 / 5 · Numbers & Copper',
+        m0Text: '“Welcome aboard, apprentice! I’m sending Nanni a glorious 23 minas of copper. Check the clay receipt and stamp it. And don’t shine light from the side—wait, actually do move the oil lamp or you won’t see a thing!”',
+        m0Sub: 'Tip: Lower “Light height” to the left, then tap the 4 signs on the receipt to decode them.',
+        m0HeaderL: 'RECEIPT #UR-1750-A',
+        m0HeaderR: 'Tap the wedges',
+        m0AllUnlocked: '✅ All signs decoded! Add up the top row (10 + 1 + 1 + 1) and deliver your verdict below.',
+        m0NeedUnlock: '🔎 Decode the signs in the inspector panel (tap each sign on the clay).',
+        m0VerdictTitle: '⚖️ Your Shipment Verdict',
+        m0Claim: 'Ea-nāṣir claims: 23 minas of copper',
+        m0OptHonest: '📢 “Boss, it only says <strong>13 minas</strong> of copper! 10 are missing!”',
+        m0OptHonestSub: 'Honest scribe',
+        m0OptScam: '😉 “Sure, 23 minas, approved and zipped.”',
+        m0OptScamSub: 'Help the scammer',
+        m0OptWrong: '🍺 “Looks like 4 barrels of beer to me.”',
+        m0OptWrongSub: 'Wild guess',
+        m0FbWrong: '❌ <strong>Gimil-Sin:</strong> “I’d love a beer, but that’s definitely copper (<code>URUDU</code>)! Try adding one ten (<code>U</code>) and three ones (<code>DIŠ</code>).”',
+        m0FbHonest: '✅ <strong>Spot on — 13 minas of copper!</strong> Ea-nāṣir winks: <em>“Come on, 13, 23… ten minas here, ten minas there, it evaporates at sea!”</em>',
+        m0FbScam: '😏 <strong>Ea-nāṣir pats your back:</strong> <em>“Finally, a scribe with business sense! (Even though we both know the clay says <strong>13 minas</strong>.)”</em>',
+        m0NextBtn: 'Continue to Mission 2 →',
+        m1Speaker: 'Gimil-Sin (exhausted messenger)',
+        m1Tag: 'Mission 2 / 5 · Old Babylonian Letter Formula',
+        m1Text: '“Phew… fresh tablet from downtown! Ea-nāṣir forbade me from reading his mail, but every Babylonian letter starts with the exact same three-line formula. Can you decode who sent it?”',
+        m1Sub: 'Tap the signs on the clay, then match the three-line header below.',
+        m1HeaderL: 'LETTER #UR-1750-B (HEADER)',
+        m1HeaderR: '3 standard lines',
+        lineLbl: (n) => `Line ${n}`,
+        m1QuizTitle: '📬 Translate the Letter Header',
+        m1Q1: '1. Who is it addressed to? (a-na)',
+        m1Q2: '2. What does qí-bí-ma mean?',
+        m1Q3: '3. Who sent it? (um-ma)',
+        choosePh: '— choose —',
+        m1A1Ea: 'To Ea-nāṣir',
+        m1A1Na: 'To Nanni',
+        m1A1Kg: 'To the King of Larsa',
+        m1A2Speak: '“Speak:” (read aloud)',
+        m1A2Pay: '“Pay interest:”',
+        m1A2Burn: '“Burn this tablet:”',
+        m1A3Na: 'From Nanni',
+        m1A3Ea: 'From Ea-nāṣir',
+        m1A3Gi: 'From Gimil-Sin',
+        m1CheckBtn: 'Verify header',
+        m1Tip: 'Tip: Tap the signs on the clay first to unlock them in your notebook.',
+        m1FbOk: '✅ <strong>Brilliant!</strong> You just read the authentic Old Babylonian opening formula: <em>“To Ea-nāṣir, speak: Thus says Nanni…”</em> Gimil-Sin shudders: “Nanni again! Definitely not a birthday card.”',
+        m1FbErr: '❌ Something’s off in the header. Tap the signs on the tablet to unlock <code>a-na</code> (to), <code>qí-bí-ma</code> (speak), and <code>um-ma</code> (thus says).',
+        m1NextBtn: 'Continue to Mission 3 (Stylus) →',
+        m2Speaker: 'Ea-nāṣir (hands you wet clay and a cut reed)',
+        m2Tag: 'Mission 3 / 5 · Pressing Wedges into Clay',
+        m2Text: '“Quick, before Nanni’s messenger leaves! Press a receipt into this wet clay. There are 12 minas of copper in the sack — that’s 1× ten (corner wedge) and 2× one (vertical wedge). Or… if you ‘accidentally’ press 22, there’s a bonus in it for you!”',
+        m2Sub: 'Tap for a corner wedge (10) or drag straight down for a vertical wedge (1)!',
+        m2PadTitle: '🪶 Wet Clay Pad (finger / stylus / mouse)',
+        m2Readout: (tot, w, v) => `Read from clay: <strong>${tot}</strong> (${w}× ten, ${v}× one)`,
+        m2CanvasPh: 'Tap (10) or drag down (1) to press the number 12 into the wet clay…',
+        quickStamp: 'Quick press:',
+        stampW: '◣ Corner (10)',
+        stampV: '▼ Vertical (1)',
+        undo: '↩ Undo',
+        clearClay: '🧽 Smooth clay',
+        submitClay: (tot) => `🔥 Send tablet (${tot})`,
+        m2GestureTip: '💡 <strong>Clay gestures:</strong> Short <strong>tap</strong> = corner wedge (10). <strong>Drag top-to-bottom</strong> = vertical wedge (1).',
+        m2Fb12: '✅ <strong>Crisp craftsmanship: exactly 12!</strong> (1× <code>U</code> + 2× <code>DIŠ</code>). Gimil-Sin sighs with relief while Ea-nāṣir mutters: <em>“Honest scribes will ruin the entire economy of Ur…”</em>',
+        m2Fb22: '🪙 <strong>Ea-nāṣir beams with joy!</strong> <em>“22! Now THAT is business! Nanni will never notice… probably.”</em> (Spoiler: Nanni noticed. Big time.)',
+        m2Fb0: '😅 Sending a blank lump of mud is bold minimalism, but try pressing <strong>12</strong> (1× corner + 2× vertical) or <strong>22</strong>!',
+        m2FbOther: (v) => `🤔 The clay currently reads <strong>${v}</strong>. Press <strong>12</strong> (honest: 1× ten + 2× one) or <strong>22</strong> (Ea-nāṣir’s scam). Use “Undo” or “Smooth clay”.`,
+        m2NextBtn: 'Mission 4: Angry Customers Desk →',
+        // Mission 3: ANGRY CUSTOMERS
+        mcTag: 'Mission 4 / 5 · Angry Customer Rush',
+        mcQueueTitle: '🔥 Queue outside Ea-nāṣir’s house (real historical customers from Ur!)',
+        mcProgress: (done) => `Handled: ${done} / 3`,
+        mcChooseStamp: '📮 Read the clay tablet and choose how to handle the customer:',
+        mcAllDoneBanner: '🎉 <strong>All 3 furious customers handled!</strong> Wait… heavy sandals are stomping up to the door. Here comes the final boss of all complaints: <strong>NANNI!</strong>',
+        mcNextBtn: 'Finale: Nanni’s Famous Complaint →',
+        mcWrongReading: '❌ That’s not what the clay says! Tap the unknown signs on the tablet and decode them in the loupe.',
+        customers: {
+          imgursin: {
+            tab: 'Imgur-Sin',
+            speaker: 'Imgur-Sin (real tablet UET 5 5)',
+            text: '“Ea-nāṣir! By the moon god Sîn! I already paid you in silver ages ago — give my messenger good copper at once and stop treating him with contempt!”',
+            sub: 'Unlock the star DINGIR (god) and KÙ.BABBAR (silver), then resolve his claim.',
+            tabletHeader: 'LETTER UET 5 5 · IMGUR-SÎN',
+            tabletNote: 'Imgur-Sîn’s name uses the divine star determinative DINGIR (moon god Sîn).',
+            opts: [
+              { id: 'honest', label: '⚖️ “Paid in silver (KÙ.BABBAR) — issue good copper!”', sub: 'Honest resolution (+1 karma)', fb: '✅ <strong>Imgur-Sin nods:</strong> <em>“Finally, someone here can read an invoice!”</em> Ea-nāṣir whimpers: <em>“But I already spent that silver on date wine…”</em>' },
+              { id: 'scam', label: '😏 “Your silver was ‘lost in temple accounting,’ come back next month.”', sub: 'Ea-nāṣir’s excuse (-1 karma)', fb: '🪙 <strong>Ea-nāṣir claps:</strong> <em>“Brilliant excuse! KÙ.BABBAR (silver) always looks best in my pocket.”</em> Imgur-Sin storms out muttering curses.' },
+              { id: 'wrong', label: '🐴 “Says here you’re gifting us two donkeys, thanks!”', sub: 'Misread tablet' }
+            ]
+          },
+          arbituram: {
+            tab: 'Arbituram',
+            speaker: 'Arbituram (real tablet UET 5 7)',
+            text: '“I’ve been waiting like a fool for months! My messenger knocked three times and walked home empty-handed! Where are my 20 minas of copper?!”',
+            sub: 'Unlock the new sign SUM (give / deliver) and combine it with negation NU!',
+            tabletHeader: 'LETTER UET 5 7 · ARBITURAM',
+            tabletNote: 'Two corner wedges U + U = 20. What does NU + SUM mean on the bottom line?',
+            opts: [
+              { id: 'honest', label: '📦 “20 minas of copper NOT-delivered (NU SUM) — ship immediately!”', sub: 'Honest resolution (+1 karma)', fb: '✅ <strong>Arbituram exhales:</strong> <em>“20 minas finally on the way! Hopefully it’s not half sand this time.”</em>' },
+              { id: 'scam', label: '😏 “Customer allegedly ordered ‘spiritual copper’ — claim denied.”', sub: 'Ea-nāṣir’s excuse (-1 karma)', fb: '🪙 <strong>Ea-nāṣir chuckles:</strong> <em>“Exactly! 20 minas not delivered (NU SUM), 20 minas saved! Toss his tablet in the back room.”</em>' },
+              { id: 'wrong', label: '✅ “Says you received 2 minas and are super happy!”', sub: 'Misread tablet' }
+            ]
+          },
+          niggananna: {
+            tab: 'Nigga-Nanna',
+            speaker: 'Nigga-Nanna (Dilmun courier, UET 5 6)',
+            text: '“I sailed through storms all the way from Dilmun carrying this tablet, and you hand me crumbling green gravel?! This is an insult to the entire Dilmun traders’ guild!”',
+            sub: 'Unlock DILMUN.KI (ending with the KI place determinative!) and decode the complaint.',
+            tabletHeader: 'COMPLAINT · NIGGA-NANNA',
+            tabletNote: 'Spot the familiar diamond sign KI at the end of DILMUN.KI — the same sign as qí in qí-bí-ma!',
+            opts: [
+              { id: 'honest', label: '🏝️ “Copper from Dilmun (DILMUN.KI) is bad (NU DÙG) — replace it!”', sub: 'Honest resolution (+1 karma)', fb: '✅ <strong>Nigga-Nanna nods approvingly:</strong> <em>“At last, someone who can tell real Dilmun copper from a mossy rock!”</em>' },
+              { id: 'scam', label: '😏 “That green crust is artisanal ‘Dilmun patina,’ 2 shekels extra!”', sub: 'Ea-nāṣir’s excuse (-1 karma)', fb: '🪙 <strong>Ea-nāṣir wipes a tear of pride:</strong> <em>“Marketing genius! Artisanal Dilmun patina! Write that down on clay!”</em>' },
+              { id: 'wrong', label: '🌊 “Says you’re praising the sunny weather in Dilmun!”', sub: 'Misread tablet' }
+            ]
+          }
+        },
+        // Mission 4: NANNI FINALE
+        m4Speaker: 'Nanni’s Legendary Complaint (BM 131236, ~1750 BCE)',
+        m4Tag: 'FINALE · 5 / 5 · The British Museum Tablet',
+        m4Text: '“Who do you take me for, treating someone like me with such contempt?! I sent my messenger through enemy territory and you show him piles of junk and tell him: TAKE IT OR LEAVE IT!!”',
+        m4Sub: 'Flip the tablet to the REVERSE, verify URUDU NU DÙG, and decide its historical fate!',
+        m4Viewing: 'Currently viewing:',
+        m4FrontLbl: 'OBVERSE (opening of BM 131236)',
+        m4BackLbl: 'REVERSE (the devastating verdict)',
+        m4FlipToBack: '🔄 Flip tablet (to reverse)',
+        m4FlipToFront: '🔄 Flip tablet (to obverse)',
+        m4FrontTagL: 'BM 131236 · OBVERSE (lines 1–3)',
+        m4FrontTagR: 'Ur, ~1750 BCE',
+        m4FrontHint: '👉 Flip the tablet using the button above to read Nanni’s verdict on the copper!',
+        m4BackTagL: 'BM 131236 · REVERSE (key verdict)',
+        m4BackTagR: 'Decode the full verdict!',
+        m4BackQuote: '“From now on I will not accept here any copper from you that is not of fine quality — I shall select and take the ingots individually in my own yard!”',
+        m4QuizTitle: '🏛️ Decode the Verdict & File the Tablet',
+        m4Q1: 'What does the reverse say (<code>URUDU NU DÙG</code>)?',
+        m4Q1Ph: '— choose translation —',
+        m4Q1Bad: '“Copper NOT-good!” (substandard copper)',
+        m4Q1Good: '“Copper is great, send more!”',
+        m4Q1Silver: '“The silver fell into the river.”',
+        m4Q2: 'Where will you file this tablet?',
+        m4Q2Ph: '— decide the tablet’s fate —',
+        m4Q2Room: '🔥 Into the secret “Complaint Room” (historical ending)',
+        m4Q2Refund: '⚖️ Force Ea-nāṣir to refund Nanni’s silver',
+        m4FinishBtn: 'Seal Final Verdict',
+        m4FbErrVerdict: '❌ Flip the tablet to the REVERSE and tap the signs next to copper: <code>NU</code> (not) and <code>DÙG</code> (good).',
+        m4FbErrAction: '👉 Choose where to file the tablet too!',
+        epiTitleHonest: '🏛️ Honorable Scribe of Royal Ur',
+        epiTitleScam: '🪙 Chief Forger of the Copper Cartel',
+        epiTitleMid: '📜 Cunning Freelance Scribe',
+        epiTag: 'Campaign Complete!',
+        epiTextGood: '“Thanks to your sharp eyes, the truth about that shoddy copper finally came to light. Me, Imgur-Sin, and Arbituram thank you — my trading house always has a desk for you!”',
+        epiTextBad: '“Splendid work, partner! Nanni, Arbituram, and Imgur-Sin are all locked away in the back room. What could possibly go wrong — unless the house burns down and bakes them into eternal ceramic, haha!”',
+        epiSub: (a, b) => `Signs unlocked in notebook: ${a} of ${b}`,
+        epiCardTitle: '🏆 Diploma of an Ur Scribe',
+        epiCardSub: 'The real story of No. 1 Old Street & tablet BM 131236',
+        epiP1: '<strong>You just learned 15 real fundamentals of Old Babylonian cuneiform!</strong> From numbers <code>DIŠ</code> & <code>U</code> and the letter formula <code>a-na / qí-bí-ma / um-ma</code> to the divine star <code>DINGIR</code>, island <code>DILMUN.KI</code>, <code>KÙ.BABBAR</code> (silver), <code>SUM</code> (give), and the legendary <code>URUDU NU DÙG</code>.',
+        epiP2: '🏺 <strong>Why did the complaints of Nanni, Imgur-Sin, and Arbituram survive 3,750 years?</strong> Archaeologist Sir Leonard Woolley excavated Ea-nāṣir’s house in Ur in the 1920s. A fire likely baked the raw clay complaints stored in his archive into durable ceramic. Today, Nanni’s tablet sits in the British Museum (BM 131236).',
+        epiGoSandbox: '🎨 Open Free Clay Sandbox',
+        epiReplay: '🔁 Replay from Mission 1',
+        sbSpeaker: 'Cuneiform Sandbox (Free Clay)',
+        sbTag: 'Free Mode · Stylus & Light',
+        sbText: '“Here’s a fresh slab of finest Euphrates mud! Write with your finger, stylus, or mouse — your stroke direction automatically picks the wedge. Then move the oil lamp and watch the shadows shift!”',
+        sbSub: 'Drag down = vertical · right = horizontal · diagonal = diagonal · short tap = corner wedge (10).',
+        sbModeLbl: 'Reed mode:',
+        sbTools: { auto: '✨ Auto (gestures)', V: '▼ Vertical', H: '▶ Horizontal', W: '◣ Corner', D: '↘ Diagonal' },
+        sbCount: (n, val) => `Wedges: ${n} (numeric: ${val})`,
+        sbCanvasPh: 'Tap or drag with finger / stylus / mouse to press your own wedges…',
+        sbTip: 'Try pressing the star <strong>DINGIR</strong> (vertical + horizontal + diagonals) or <strong>DÙG</strong> (4 corner wedges in a diamond)!'
+      },
+
+      de: {
+        appTitle: 'Das Archiv des Ea-nāṣir',
+        appSubtitle: 'Ur, ~1750 v. Chr. · Interaktive Keilschrift-Schule',
+        notebookBtn: '📖 Notizbuch',
+        notebookTitle: '📖 Schreiber-Notizbuch',
+        notebookModalTitle: '📖 Schreiber-Notizbuch (Keilschrift-Lexikon)',
+        notebookProgress: (a, b) => `${a} von ${b} Zeichen`,
+        close: 'Schließen',
+        soundOn: '🔊 Ton',
+        soundOff: '🔇 Ton',
+        inspectorTitle: '🔍 Schreiber-Lupe',
+        inspectorIdleStatus: 'Zeichen antippen',
+        inspectorIdleBody: 'Tippe auf ein beliebiges Keilschriftzeichen auf der Tontafel. Nutze Keilformen und Kontext, um seine Lesung im Notizbuch freizuschalten.',
+        inspectorUnlocked: '✓ Freigeschaltet',
+        inspectorLocked: '❓ Unentschlüsselt',
+        unknownSign: 'Unbekanntes Zeichen',
+        readingLabel: 'Lesung:',
+        categoryLabel: 'Kategorie:',
+        fromRealUr: 'Aus dem alten Ur:',
+        hintLabel: 'Hinweis:',
+        whatDoesItMean: 'Was bedeutet dieses Zeichen?',
+        wrongGuess: 'Ea-nāṣir: „Mit der Lesung bin ich bis Dienstag pleite! Versuch’s nochmal.“',
+        karmaHonest: (k) => `Ehrlicher Schreiber (+${k})`,
+        karmaScam: (k) => `Schlitzohr-Komplize (${k})`,
+        karmaGood: (k) => `Braver Lehrling (+${k})`,
+        karmaShady: (k) => `Kreativer Buchhalter (${k})`,
+        karmaNeutral: 'Neuer Lehrling',
+        missions: {
+          0: '1. Quittung',
+          1: '2. Briefkopf',
+          2: '3. Griffel',
+          3: '4. Kunden',
+          4: '5. Nanni',
+          5: '🏆 Zeugnis',
+          6: '🎨 Tonkasten'
+        },
+        lampAngle: '🪔 Lampenwinkel',
+        lampElev: '📐 Lichthöhe',
+        lampFlatTip: '⚠️ Licht von oben wirkt flach — schiebe „Lichthöhe“ nach links für Streiflicht!',
+        lampGoodTip: '✨ Schräges Öllampenlicht lässt die Keile plastisch hervortreten.',
+        m0Speaker: 'Ea-nāṣir (Händler für „allerfeinstes“ Kupfer)',
+        m0Tag: 'Mission 1 / 5 · Zahlen & Kupfer',
+        m0Text: '„Willkommen im Geschäft, Lehrling! Ich schicke Nanni stolze 23 Minen Kupfer. Prüf die Tonquittung und stemple sie ab. Und leuchte bloß nicht von der Seite—ach, beweg ruhig die Öllampe, sonst erkennst du ja nichts!“',
+        m0Sub: 'Tipp: Zieh „Lichthöhe“ nach links und tippe die 4 Zeichen auf der Quittung an.',
+        m0HeaderL: 'QUITTUNG #UR-1750-A',
+        m0HeaderR: 'Keile antippen',
+        m0AllUnlocked: '✅ Alle Zeichen entschlüsselt! Addiere die obere Zeile (10 + 1 + 1 + 1) und fälle dein Urteil.',
+        m0NeedUnlock: '🔎 Entschlüssle die Zeichen in der Lupe (tippe jedes Zeichen auf dem Ton an).',
+        m0VerdictTitle: '⚖️ Dein Urteil zur Lieferung',
+        m0Claim: 'Ea-nāṣir behauptet: 23 Minen Kupfer',
+        m0OptHonest: '📢 „Chef, da stehen nur <strong>13 Minen</strong> Kupfer! Es fehlen 10!“',
+        m0OptHonestSub: 'Ehrlicher Schreiber',
+        m0OptScam: '😉 „Klar, 23 Minen, abgestempelt und geschwiegen.“',
+        m0OptScamSub: 'Dem Gauner helfen',
+        m0OptWrong: '🍺 „Sieht für mich nach 4 Fässern Bier aus.“',
+        m0OptWrongSub: 'Blind geraten',
+        m0FbWrong: '❌ <strong>Gimil-Sin:</strong> „Ein Bier wär schön, aber das ist eindeutig Kupfer (<code>URUDU</code>)! Addiere einen Zehner (<code>U</code>) und drei Einer (<code>DIŠ</code>).“',
+        m0FbHonest: '✅ <strong>Volltreffer — 13 Minen Kupfer!</strong> Ea-nāṣir zwinkert: <em>„Ach komm, 13, 23… zehn Minen hin oder her, das verdunstet auf hoher See!“</em>',
+        m0FbScam: '😏 <strong>Ea-nāṣir klopft dir auf die Schulter:</strong> <em>„Endlich ein Schreiber mit Geschäftssinn! (Auch wenn wir beide wissen, dass im Ton nur <strong>13 Minen</strong> stehen.)“</em>',
+        m0NextBtn: 'Weiter zu Mission 2 →',
+        m1Speaker: 'Gimil-Sin (völlig erschöpfter Bote)',
+        m1Tag: 'Mission 2 / 5 · Altbabylonische Briefformel',
+        m1Text: '„Puh… eine frische Tafel aus der Stadt! Ea-nāṣir verbietet mir das Lesen, aber jeder babylonische Brief beginnt mit denselben drei Zeilen. Kannst du herausfinden, von wem er ist?“',
+        m1Sub: 'Tippe die Zeichen auf dem Ton an und ordne dann den Briefkopf zu.',
+        m1HeaderL: 'BRIEF #UR-1750-B (KOPF)',
+        m1HeaderR: '3 Standardzeilen',
+        lineLbl: (n) => `Zeile ${n}`,
+        m1QuizTitle: '📬 Übersetze den Briefkopf',
+        m1Q1: '1. An wen geht der Brief? (a-na)',
+        m1Q2: '2. Was bedeutet qí-bí-ma?',
+        m1Q3: '3. Von wem stammt er? (um-ma)',
+        choosePh: '— auswählen —',
+        m1A1Ea: 'An Ea-nāṣir',
+        m1A1Na: 'An Nanni',
+        m1A1Kg: 'An den König von Larsa',
+        m1A2Speak: '„Sprich:“ (lies laut vor)',
+        m1A2Pay: '„Zahle Zinsen:“',
+        m1A2Burn: '„Verbrenne die Tafel:“',
+        m1A3Na: 'Von Nanni',
+        m1A3Ea: 'Von Ea-nāṣir',
+        m1A3Gi: 'Von Gimil-Sin',
+        m1CheckBtn: 'Briefkopf prüfen',
+        m1Tip: 'Tipp: Tippe zuerst die Zeichen auf der Tafel an, um sie im Notizbuch freizuschalten.',
+        m1FbOk: '✅ <strong>Hervorragend!</strong> Du hast die echte altbabylonische Einleitungsformel gelesen: <em>„Zu Ea-nāṣir sprich: Folgendermaßen spricht Nanni…“</em> Gimil-Sin schaudert: „Schon wieder Nanni! Das sind sicher keine Geburtstagsgrüße.“',
+        m1FbErr: '❌ Im Briefkopf stimmt etwas nicht. Tippe die Zeichen an und entschlüssle <code>a-na</code> (an), <code>qí-bí-ma</code> (sprich) und <code>um-ma</code> (so spricht).',
+        m1NextBtn: 'Weiter zu Mission 3 (Griffel) →',
+        m2Speaker: 'Ea-nāṣir (reicht dir feuchten Ton und ein Schilfrohr)',
+        m2Tag: 'Mission 3 / 5 · Keile in Ton drücken',
+        m2Text: '„Schnell, bevor Nannis Bote geht! Drück eine Quittung in den feuchten Ton. Im Sack sind 12 Minen Kupfer — also 1× Zehner (Winkelhaken) und 2× Einer (senkrechter Keil). Oder… wenn du ‚aus Versehen‘ 22 schreibst, gibt’s einen Bonus!“',
+        m2Sub: 'Tippen = Winkelhaken (10) · Nach unten ziehen = senkrechter Keil (1)!',
+        m2PadTitle: '🪶 Feuchte Tontafel (Finger / Stift / Maus)',
+        m2Readout: (tot, w, v) => `Aus dem Ton gelesen: <strong>${tot}</strong> (${w}× Zehner, ${v}× Einer)`,
+        m2CanvasPh: 'Tippe (10) oder ziehe nach unten (1), um 12 in den feuchten Ton zu drücken…',
+        quickStamp: 'Schnellstempel:',
+        stampW: '◣ Winkelhaken (10)',
+        stampV: '▼ Senkrecht (1)',
+        undo: '↩ Zurück',
+        clearClay: '🧽 Ton glätten',
+        submitClay: (tot) => `🔥 Tafel absenden (${tot})`,
+        m2GestureTip: '💡 <strong>Gesten im Ton:</strong> Kurzes <strong>Tippen</strong> = Winkelhaken (10). <strong>Von oben nach unten ziehen</strong> = senkrechter Keil (1).',
+        m2Fb12: '✅ <strong>Saubere Arbeit: exakt 12!</strong> (1× <code>U</code> + 2× <code>DIŠ</code>). Gimil-Sin atmet auf, Ea-nāṣir brummt: <em>„Ehrliche Schreiber ruinieren die ganze Wirtschaft von Ur…“</em>',
+        m2Fb22: '🪙 <strong>Ea-nāṣir strahlt übers ganze Gesicht!</strong> <em>„22! SO macht man Geschäfte! Nanni merkt das nie… hoffe ich.“</em> (Spoiler: Nanni hat es gemerkt. Sehr.)',
+        m2Fb0: '😅 Ein leeres Stück Lehm zu verschicken ist mutiger Minimalismus, aber drücke bitte <strong>12</strong> (1× Winkelhaken + 2× senkrecht) oder <strong>22</strong>!',
+        m2FbOther: (v) => `🤔 Auf der Tafel steht gerade <strong>${v}</strong>. Du brauchst <strong>12</strong> (ehrlich: 1× Zehner + 2× Einer) oder <strong>22</strong> (für Ea-nāṣir). Nutze „Zurück“ oder „Ton glätten“.`,
+        m2NextBtn: 'Mission 4: Ansturm wütender Kunden →',
+        // Mission 3: ANGRY CUSTOMERS
+        mcTag: 'Mission 4 / 5 · Ansturm wütender Kunden',
+        mcQueueTitle: '🔥 Schlange vor Ea-nāṣirs Haus (echte historische Kunden aus Ur!)',
+        mcProgress: (done) => `Erledigt: ${done} / 3`,
+        mcChooseStamp: '📮 Lies die Tontafel und entscheide, wie du den Kunden abfertigst:',
+        mcAllDoneBanner: '🎉 <strong>Alle 3 wütenden Kunden abgefertigt!</strong> Moment… schwere Sandalen stampfen zur Tür. Jetzt kommt der Endboss aller Reklamationen: <strong>NANNI!</strong>',
+        mcNextBtn: 'Finale: Nannis berühmte Beschwerde →',
+        mcWrongReading: '❌ Das steht so nicht im Ton! Tippe die unbekannten Zeichen an und entschlüssle sie in der Lupe.',
+        customers: {
+          imgursin: {
+            tab: 'Imgur-Sin',
+            speaker: 'Imgur-Sin (echte Tafel UET 5 5)',
+            text: '„Ea-nāṣir! Beim Mondgott Sîn! Ich habe dir längst Silber bezahlt — gib meinem Boten endlich gutes Kupfer und behandle ihn nicht so herablassend!“',
+            sub: 'Entschlüssle den Stern DINGIR (Gott) und KÙ.BABBAR (Silber) und entscheide dann.',
+            tabletHeader: 'BRIEF UET 5 5 · IMGUR-SÎN',
+            tabletNote: 'Imgur-Sîns Name enthält das Götter-Determinativ DINGIR (Mondgott Sîn).',
+            opts: [
+              { id: 'honest', label: '⚖️ „Mit Silber (KÙ.BABBAR) bezahlt — gutes Kupfer ausgeben!“', sub: 'Ehrliche Lösung (+1 Karma)', fb: '✅ <strong>Imgur-Sin nickt:</strong> <em>„Endlich kann hier mal jemand Rechnungen lesen!“</em> Ea-nāṣir wimmert: <em>„Aber das Silber hab ich schon für Dattelwein ausgegeben…“</em>' },
+              { id: 'scam', label: '😏 „Dein Silber ging in der ‚Tempelbuchhaltung verloren‘, komm nächsten Monat.“', sub: 'Ea-nāṣirs Ausrede (-1 Karma)', fb: '🪙 <strong>Ea-nāṣir klatscht:</strong> <em>„Geniale Ausrede! KÙ.BABBAR (Silber) passt am besten in meine Tasche.“</em> Imgur-Sin stapft fluchend davon.' },
+              { id: 'wrong', label: '🐴 „Hier steht, du schenkst uns zwei Esel, danke!“', sub: 'Falsch gelesen' }
+            ]
+          },
+          arbituram: {
+            tab: 'Arbituram',
+            speaker: 'Arbituram (echte Tafel UET 5 7)',
+            text: '„Seit Monaten warte ich wie ein Narr! Mein Bote stand dreimal vor deiner Tür und kam jedes Mal mit leeren Händen zurück! Wo sind meine 20 Minen Kupfer?!“',
+            sub: 'Entschlüssle das neue Zeichen SUM (geben / liefern) zusammen mit der Verneinung NU!',
+            tabletHeader: 'BRIEF UET 5 7 · ARBITURAM',
+            tabletNote: 'Zwei Winkelhaken U + U = 20. Was bedeutet NU + SUM in der unteren Zeile?',
+            opts: [
+              { id: 'honest', label: '📦 „20 Minen Kupfer NICHT-geliefert (NU SUM) — sofort versenden!“', sub: 'Ehrliche Lösung (+1 Karma)', fb: '✅ <strong>Arbituram atmet auf:</strong> <em>„20 Minen endlich unterwegs! Hoffentlich diesmal nicht zur Hälfte Sand.“</em>' },
+              { id: 'scam', label: '😏 „Kunde bestellte angeblich ‚spirituelles Kupfer‘ — abgelehnt.“', sub: 'Ea-nāṣirs Ausrede (-1 Karma)', fb: '🪙 <strong>Ea-nāṣir grinst:</strong> <em>„Genau! 20 Minen nicht geliefert (NU SUM), 20 Minen gespart! Ab ins Hinterzimmer mit der Tafel.“</em>' },
+              { id: 'wrong', label: '✅ „Du schreibst, du hast 2 Minen erhalten und bist super zufrieden!“', sub: 'Falsch gelesen' }
+            ]
+          },
+          niggananna: {
+            tab: 'Nigga-Nanna',
+            speaker: 'Nigga-Nanna (Bote aus Dilmun, UET 5 6)',
+            text: '„Ich bin durch Stürme bis von der Insel Dilmun gesegelt — und du drückst mir bröckeligen grünen Schotter in die Hand?! Eine Beleidigung für die ganze Dilmun-Händlergilde!“',
+            sub: 'Entschlüssle DILMUN.KI (mit der Orts-Endung KI!) und lies die Klage.',
+            tabletHeader: 'BESCHWERDE · NIGGA-NANNA',
+            tabletNote: 'Erkennst du die Raute KI am Ende von DILMUN.KI? Dasselbe Zeichen wie qí in qí-bí-ma!',
+            opts: [
+              { id: 'honest', label: '🏝️ „Kupfer aus Dilmun (DILMUN.KI) ist schlecht (NU DÙG) — umtauschen!“', sub: 'Ehrliche Lösung (+1 Karma)', fb: '✅ <strong>Nigga-Nanna nickt anerkennend:</strong> <em>„Endlich unterscheidet hier jemand echtes Dilmun-Kupfer von einem bemoosten Stein!“</em>' },
+              { id: 'scam', label: '😏 „Die grüne Kruste ist exklusive ‚Dilmun-Patina‘, 2 Schekel Aufpreis!“', sub: 'Ea-nāṣirs Ausrede (-1 Karma)', fb: '🪙 <strong>Ea-nāṣir wischt sich eine Träne ab:</strong> <em>„Marketing-Genie! Exklusive Dilmun-Patina! Sofort in Ton ritzen!“</em>' },
+              { id: 'wrong', label: '🌊 „Du lobst das herrliche Badewetter auf Dilmun!“', sub: 'Falsch gelesen' }
+            ]
+          }
+        },
+        // Mission 4: NANNI
+        m4Speaker: 'Nannis legendäre Beschwerde (BM 131236, ~1750 v. Chr.)',
+        m4Tag: 'FINALE · 5 / 5 · Die Tafel im British Museum',
+        m4Text: '„Für wen hältst du mich eigentlich, dass du jemanden wie mich so verächtlich behandelst?! Ich schicke meinen Boten durch Feindesland und du zeigst ihm Schrott und sagst: NIMM ES ODER LASS ES!!“',
+        m4Sub: 'Drehe die Tafel auf die RÜCKSEITE, prüfe URUDU NU DÙG und entscheide ihr historisches Schicksal!',
+        m4Viewing: 'Aktuelle Ansicht:',
+        m4FrontLbl: 'VORDERSEITE (Briefkopf von BM 131236)',
+        m4BackLbl: 'RÜCKSEITE (das vernichtende Urteil)',
+        m4FlipToBack: '🔄 Tafel wenden (Rückseite)',
+        m4FlipToFront: '🔄 Tafel wenden (Vorderseite)',
+        m4FrontTagL: 'BM 131236 · VORDERSEITE (Zeilen 1–3)',
+        m4FrontTagR: 'Ur, ~1750 v. Chr.',
+        m4FrontHint: '👉 Wende die Tafel mit dem Button oben und lies auf der Rückseite Nannis Urteil zum Kupfer!',
+        m4BackTagL: 'BM 131236 · RÜCKSEITE (Kernurteil)',
+        m4BackTagR: 'Entschlüssle das Urteil!',
+        m4BackQuote: '„Von nun an nehme ich hier kein Kupfer mehr von dir an, das nicht von guter Qualität ist — jeden Barren prüfe ich einzeln in meinem eigenen Hof!“',
+        m4QuizTitle: '🏛️ Urteil entschlüsseln & Tafel ablegen',
+        m4Q1: 'Was steht auf der Rückseite (<code>URUDU NU DÙG</code>)?',
+        m4Q1Ph: '— Übersetzung wählen —',
+        m4Q1Bad: '„Kupfer NICHT-gut!“ (minderwertiges Kupfer)',
+        m4Q1Good: '„Kupfer ist super, schick mehr!“',
+        m4Q1Silver: '„Das Silber fiel in den Fluss.“',
+        m4Q2: 'Wo legst du die Tafel ab?',
+        m4Q2Ph: '— Schicksal der Tafel wählen —',
+        m4Q2Room: '🔥 Ins geheime „Beschwerdezimmer“ (historisches Ende)',
+        m4Q2Refund: '⚖️ Ea-nāṣir zwingen, Nanni das Silber zurückzuzahlen',
+        m4FinishBtn: 'Endurteil besiegeln',
+        m4FbErrVerdict: '❌ Wende die Tafel auf die RÜCKSEITE und tippe die Zeichen neben Kupfer an: <code>NU</code> (nicht) und <code>DÙG</code> (gut).',
+        m4FbErrAction: '👉 Wähle noch aus, wo die Tafel abgelegt wird!',
+        epiTitleHonest: '🏛️ Ehrenwerter Schreiber des königlichen Ur',
+        epiTitleScam: '🪙 Cheffälscher der Kupfer-Mafia',
+        epiTitleMid: '📜 Gewiefter freier Schreiber',
+        epiTag: 'Kampagne abgeschlossen!',
+        epiTextGood: '„Dank deines scharfen Blicks kam die Wahrheit über das minderwertige Kupfer endlich ans Licht. Ich, Imgur-Sin und Arbituram danken dir — in meinem Handelshaus ist immer ein Platz für dich!“',
+        epiTextBad: '„Großartige Arbeit, Partner! Nanni, Arbituram und Imgur-Sin liegen alle sicher im Hinterzimmer. Was soll schon passieren — außer das Haus brennt ab und brennt sie für die Ewigkeit zu Keramik, haha!“',
+        epiSub: (a, b) => `Freigeschaltete Zeichen im Notizbuch: ${a} von ${b}`,
+        epiCardTitle: '🏆 Schreiber-Zeugnis aus Ur',
+        epiCardSub: 'Die wahre Geschichte von Nr. 1 Old Street & Tafel BM 131236',
+        epiP1: '<strong>Du hast gerade 15 echte Grundlagen der altbabylonischen Keilschrift gelernt!</strong> Von den Zahlen <code>DIŠ</code> & <code>U</code> über die Briefformel <code>a-na / qí-bí-ma / um-ma</code>, den Götterstern <code>DINGIR</code>, die Insel <code>DILMUN.KI</code> bis zu <code>KÙ.BABBAR</code> (Silber), <code>SUM</code> (geben) und dem legendären <code>URUDU NU DÙG</code>.',
+        epiP2: '🏺 <strong>Warum überlebten die Klagen von Nanni, Imgur-Sin und Arbituram 3.750 Jahre?</strong> Sir Leonard Woolley grub Ea-nāṣirs Haus in Ur in den 1920er-Jahren aus. Ein Brand backte die rohen Tontafeln in seinem Beschwerdearchiv wohl zu haltbarer Keramik. Heute liegt Nannis Tafel im British Museum (BM 131236).',
+        epiGoSandbox: '🎨 Freien Tonkasten öffnen',
+        epiReplay: '🔁 Ab Mission 1 erneut spielen',
+        sbSpeaker: 'Keilschrift-Tonkasten (Freier Ton)',
+        sbTag: 'Freier Modus · Griffel & Licht',
+        sbText: '„Hier hast du frischen Euphrat-Ton! Schreib mit Finger, Stift oder Maus — die Zugrichtung wählt automatisch den passenden Keil. Beweg danach die Öllampe und beobachte die Schatten!“',
+        sbSub: 'Nach unten = senkrecht · rechts = waagerecht · schräg = diagonal · kurzes Tippen = Winkelhaken (10).',
+        sbModeLbl: 'Griffel-Modus:',
+        sbTools: { auto: '✨ Auto (Gesten)', V: '▼ Senkrecht', H: '▶ Waagerecht', W: '◣ Winkelhaken', D: '↘ Schräg' },
+        sbCount: (n, val) => `Keile: ${n} (Zahlenwert: ${val})`,
+        sbCanvasPh: 'Tippe oder ziehe mit Finger / Stift / Maus, um eigene Keile einzudrücken…',
+        sbTip: 'Probier mal den Stern <strong>DINGIR</strong> (senkrecht + waagerecht + schräg) oder <strong>DÙG</strong> (4 Winkelhaken als Raute)!'
+      },
+
+      fr: {
+        appTitle: 'Les Archives d’Ea-nāṣir',
+        appSubtitle: 'Ur, ~1750 av. J.-C. · École interactive de cunéiforme',
+        notebookBtn: '📖 Carnet',
+        notebookTitle: '📖 Carnet du scribe',
+        notebookModalTitle: '📖 Carnet du scribe (Lexique cunéiforme)',
+        notebookProgress: (a, b) => `${a} sur ${b} signes`,
+        close: 'Fermer',
+        soundOn: '🔊 Son',
+        soundOff: '🔇 Son',
+        inspectorTitle: '🔍 Loupe du scribe',
+        inspectorIdleStatus: 'Touche un signe',
+        inspectorIdleBody: 'Touche n’importe quel signe cunéiforme sur la tablette d’argile. Utilise la forme des clous et le contexte pour débloquer sa lecture dans ton carnet.',
+        inspectorUnlocked: '✓ Débloqué',
+        inspectorLocked: '❓ À déchiffrer',
+        unknownSign: 'Signe inconnu',
+        readingLabel: 'Lecture :',
+        categoryLabel: 'Catégorie :',
+        fromRealUr: 'Dans l’Ur antique :',
+        hintLabel: 'Indice :',
+        whatDoesItMean: 'Que signifie ce signe ?',
+        wrongGuess: 'Ea-nāṣir : « À ce rythme-là, je fais faillite mardi ! Réessaie. »',
+        karmaHonest: (k) => `Scribe honnête (+${k})`,
+        karmaScam: (k) => `Complice du filou (${k})`,
+        karmaGood: (k) => `Bon apprenti (+${k})`,
+        karmaShady: (k) => `Comptable créatif (${k})`,
+        karmaNeutral: 'Nouvel apprenti',
+        missions: {
+          0: '1. Reçu',
+          1: '2. En-tête',
+          2: '3. Calame',
+          3: '4. Clients',
+          4: '5. Nanni',
+          5: '🏆 Diplôme',
+          6: '🎨 Atelier'
+        },
+        lampAngle: '🪔 Angle lampe',
+        lampElev: '📐 Hauteur lumière',
+        lampFlatTip: '⚠️ La lumière verticale écrase le relief — baisse « Hauteur lumière » vers la gauche pour un éclairage rasant !',
+        lampGoodTip: '✨ La lumière rasante de la lampe à huile révèle le relief des clous.',
+        m0Speaker: 'Ea-nāṣir (marchand de cuivre « de premier choix »)',
+        m0Tag: 'Mission 1 / 5 · Nombres & Cuivre',
+        m0Text: '« Bienvenue, apprenti ! J’envoie à Nanni un magnifique lot de 23 mines de cuivre. Vérifie le reçu et tamponne-le. Et n’éclaire pas trop de côté… enfin si, bouge la lampe à huile sinon tu ne verras rien ! »',
+        m0Sub: 'Astuce : Baisse « Hauteur lumière » à gauche puis touche les 4 signes du reçu.',
+        m0HeaderL: 'REÇU #UR-1750-A',
+        m0HeaderR: 'Touche les clous',
+        m0AllUnlocked: '✅ Tous les signes sont déchiffrés ! Additionne la ligne du haut (10 + 1 + 1 + 1) et rends ton verdict.',
+        m0NeedUnlock: '🔎 Déchiffre les signes dans la loupe (touche chaque signe sur l’argile).',
+        m0VerdictTitle: '⚖️ Ton verdict sur la livraison',
+        m0Claim: 'Ea-nāṣir affirme : 23 mines de cuivre',
+        m0OptHonest: '📢 « Patron, il n’y a que <strong>13 mines</strong> de cuivre ! Il en manque 10 ! »',
+        m0OptHonestSub: 'Scribe honnête',
+        m0OptScam: '😉 « Parfait, 23 mines, je valide sans rien dire. »',
+        m0OptScamSub: 'Aider le filou',
+        m0OptWrong: '🍺 « Pour moi, c’est 4 tonneaux de bière. »',
+        m0OptWrongSub: 'Au hasard',
+        m0FbWrong: '❌ <strong>Gimil-Sin :</strong> « Une bière ne serait pas de refus, mais c’est bien du cuivre (<code>URUDU</code>) ! Additionne une dizaine (<code>U</code>) et trois unités (<code>DIŠ</code>). »',
+        m0FbHonest: '✅ <strong>Exactement — 13 mines de cuivre !</strong> Ea-nāṣir cligne de l’œil : <em>« Allons, 13, 23… dix mines de plus ou de moins, ça s’évapore en mer ! »</em>',
+        m0FbScam: '😏 <strong>Ea-nāṣir te tape dans le dos :</strong> <em>« Enfin un scribe qui a le sens des affaires ! (Même si nous savons tous les deux que l’argile indique <strong>13 mines</strong>.) »</em>',
+        m0NextBtn: 'Passer à la Mission 2 →',
+        m1Speaker: 'Gimil-Sin (messager épuisé)',
+        m1Tag: 'Mission 2 / 5 · Formule de lettre paléo-babylonienne',
+        m1Text: '« Ouf… une tablette toute fraîche ! Ea-nāṣir m’interdit de lire son courrier, mais chaque lettre babylonienne commence par les trois mêmes lignes. Peux-tu découvrir qui l’envoie ? »',
+        m1Sub: 'Touche les signes sur la tablette puis reconstitue l’en-tête ci-dessous.',
+        m1HeaderL: 'LETTRE #UR-1750-B (EN-TÊTE)',
+        m1HeaderR: '3 lignes rituelles',
+        lineLbl: (n) => `Ligne ${n}`,
+        m1QuizTitle: '📬 Traduis l’en-tête de la lettre',
+        m1Q1: '1. À qui est adressée la lettre ? (a-na)',
+        m1Q2: '2. Que signifie qí-bí-ma ?',
+        m1Q3: '3. Qui l’envoie ? (um-ma)',
+        choosePh: '— choisir —',
+        m1A1Ea: 'À Ea-nāṣir',
+        m1A1Na: 'À Nanni',
+        m1A1Kg: 'Au roi de Larsa',
+        m1A2Speak: '« Parle : » (lis à voix haute)',
+        m1A2Pay: '« Paie les intérêts : »',
+        m1A2Burn: '« Brûle cette tablette : »',
+        m1A3Na: 'De Nanni',
+        m1A3Ea: 'D’Ea-nāṣir',
+        m1A3Gi: 'De Gimil-Sin',
+        m1CheckBtn: 'Vérifier l’en-tête',
+        m1Tip: 'Astuce : Touche d’abord les signes sur l’argile pour les débloquer dans ton carnet.',
+        m1FbOk: '✅ <strong>Bravo !</strong> Tu viens de lire l’authentique formule d’ouverture paléo-babylonienne : <em>« À Ea-nāṣir, parle : Ainsi dit Nanni… »</em> Gimil-Sin frissonne : « Encore Nanni ! Ce n’est sûrement pas une carte d’anniversaire. »',
+        m1FbErr: '❌ Il y a une erreur dans l’en-tête. Touche les signes pour débloquer <code>a-na</code> (à), <code>qí-bí-ma</code> (parle) et <code>um-ma</code> (ainsi dit).',
+        m1NextBtn: 'Passer à la Mission 3 (Calame) →',
+        m2Speaker: 'Ea-nāṣir (te tend de l’argile fraîche et un roseau taillé)',
+        m2Tag: 'Mission 3 / 5 · Écrire au calame dans l’argile',
+        m2Text: '« Vite, avant que le messager de Nanni ne parte ! Imprime un reçu dans cette argile fraîche. Le sac contient 12 mines — donc 1× dizaine (chevron) et 2× unités (clous verticaux). Ou alors… si tu graves “par erreur” 22, tu auras une prime ! »',
+        m2Sub: 'Touche brièvement = chevron (10) · Glisse vers le bas = clou vertical (1) !',
+        m2PadTitle: '🪶 Tablette d’argile humide (doigt / stylet / souris)',
+        m2Readout: (tot, w, v) => `Lu sur l’argile : <strong>${tot}</strong> (${w}× dizaine, ${v}× unité)`,
+        m2CanvasPh: 'Touche (10) ou glisse vers le bas (1) pour graver 12 dans l’argile…',
+        quickStamp: 'Frappe rapide :',
+        stampW: '◣ Chevron (10)',
+        stampV: '▼ Vertical (1)',
+        undo: '↩ Annuler',
+        clearClay: '🧽 Lisser l’argile',
+        submitClay: (tot) => `🔥 Envoyer la tablette (${tot})`,
+        m2GestureTip: '💡 <strong>Gestes sur l’argile :</strong> Un <strong>tap court</strong> = chevron (10). <strong>Glisser vers le bas</strong> = clou vertical (1).',
+        m2Fb12: '✅ <strong>Travail impeccable : exactement 12 !</strong> (1× <code>U</code> + 2× <code>DIŠ</code>). Gimil-Sin soupire de soulagement pendant qu’Ea-nāṣir marmonne : <em>« Les scribes honnêtes vont ruiner toute l’économie d’Ur… »</em>',
+        m2Fb22: '🪙 <strong>Ea-nāṣir rayonne de bonheur !</strong> <em>« 22 ! ÇA, c’est du commerce ! Nanni n’y verra que du feu… enfin j’espère. »</em> (Spoiler : Nanni l’a vu. Très bien vu.)',
+        m2Fb0: '😅 Envoyer une galette d’argile vide, c’est du minimalisme audacieux, mais grave plutôt <strong>12</strong> (1× chevron + 2× verticaux) ou <strong>22</strong> !',
+        m2FbOther: (v) => `🤔 L’argile indique actuellement <strong>${v}</strong>. Il faut graver <strong>12</strong> (honnête : 1× dizaine + 2× unités) ou <strong>22</strong> (l’arnaque d’Ea-nāṣir). Utilise « Annuler » ou « Lisser l’argile ».`,
+        m2NextBtn: 'Mission 4 : Le guichet des clients furieux →',
+        // Mission 3: ANGRY CUSTOMERS
+        mcTag: 'Mission 4 / 5 · Défilé de clients furieux',
+        mcQueueTitle: '🔥 File devant la maison d’Ea-nāṣir (vrais clients historiques d’Ur !)',
+        mcProgress: (done) => `Traités : ${done} / 3`,
+        mcChooseStamp: '📮 Lis la tablette d’argile et choisis comment répondre au client :',
+        mcAllDoneBanner: '🎉 <strong>Les 3 clients furieux sont traités !</strong> Mais attends… de lourdes sandales claquent devant la porte. Voici le boss final de toutes les réclamations : <strong>NANNI !</strong>',
+        mcNextBtn: 'Finale : La célèbre plainte de Nanni →',
+        mcWrongReading: '❌ Ce n’est pas ce que dit l’argile ! Touche les signes inconnus sur la tablette pour les déchiffrer dans la loupe.',
+        customers: {
+          imgursin: {
+            tab: 'Imgur-Sin',
+            speaker: 'Imgur-Sin (vraie tablette UET 5 5)',
+            text: '« Ea-nāṣir ! Par le dieu lune Sîn ! Je t’ai payé en argent depuis belle lurette — donne enfin du bon cuivre à mon messager et cesse ton arrogance ! »',
+            sub: 'Débloque l’étoile DINGIR (dieu) et KÙ.BABBAR (argent), puis règle la réclamation.',
+            tabletHeader: 'LETTRE UET 5 5 · IMGUR-SÎN',
+            tabletNote: 'Le nom Imgur-Sîn contient le déterminatif divin DINGIR (dieu lune Sîn).',
+            opts: [
+              { id: 'honest', label: '⚖️ « Payé en argent (KÙ.BABBAR) — livrer du bon cuivre ! »', sub: 'Réponse honnête (+1 karma)', fb: '✅ <strong>Imgur-Sin acquiesce :</strong> <em>« Enfin quelqu’un qui sait lire une facture ici ! »</em> Ea-nāṣir gémit : <em>« Mais j’ai déjà dépensé cet argent en vin de dattes… »</em>' },
+              { id: 'scam', label: '😏 « Ton argent s’est “perdu dans la compta du temple”, repasse le mois prochain. »', sub: 'Excuse d’Ea-nāṣir (-1 karma)', fb: '🪙 <strong>Ea-nāṣir applaudit :</strong> <em>« Excuse sublime ! KÙ.BABBAR (l’argent) brille encore mieux dans ma poche. »</em> Imgur-Sin s’en va en maugréant.' },
+              { id: 'wrong', label: '🐴 « Tu nous offres deux ânes ? Merci beaucoup ! »', sub: 'Mauvaise lecture' }
+            ]
+          },
+          arbituram: {
+            tab: 'Arbituram',
+            speaker: 'Arbituram (vraie tablette UET 5 7)',
+            text: '« J’attends depuis des mois comme un idiot ! Mon messager est passé trois fois et est reparti bredouille ! Où sont mes 20 mines de cuivre ?! »',
+            sub: 'Débloque le nouveau signe SUM (donner / livrer) et associe-le à la négation NU !',
+            tabletHeader: 'LETTRE UET 5 7 · ARBITURAM',
+            tabletNote: 'Deux chevrons U + U = 20. Que signifie NU + SUM sur la dernière ligne ?',
+            opts: [
+              { id: 'honest', label: '📦 « 20 mines de cuivre PAS-livrées (NU SUM) — expédier de suite ! »', sub: 'Réponse honnête (+1 karma)', fb: '✅ <strong>Arbituram souffle :</strong> <em>« 20 mines enfin en route ! Pourvu qu’il n’y ait pas moitié de sable cette fois. »</em>' },
+              { id: 'scam', label: '😏 « Le client aurait commandé du “cuivre spirituel” — réclamation rejetée. »', sub: 'Excuse d’Ea-nāṣir (-1 karma)', fb: '🪙 <strong>Ea-nāṣir rigole :</strong> <em>« Exact ! 20 mines non livrées (NU SUM), 20 mines économisées ! Balance sa tablette au fond. »</em>' },
+              { id: 'wrong', label: '✅ « Tu dis avoir reçu 2 mines et être ravi ! »', sub: 'Mauvaise lecture' }
+            ]
+          },
+          niggananna: {
+            tab: 'Nigga-Nanna',
+            speaker: 'Nigga-Nanna (courrier de Dilmun, UET 5 6)',
+            text: '« J’ai affronté les tempêtes depuis l’île de Dilmun avec cette tablette, et tu me refiles des cailloux verts qui s’effritent ?! C’est un affront à toute la guilde de Dilmun ! »',
+            sub: 'Débloque DILMUN.KI (terminé par le déterminatif de lieu KI !) et déchiffre sa plainte.',
+            tabletHeader: 'PLAINTE · NIGGA-NANNA',
+            tabletNote: 'Reconnais-tu le losange KI à la fin de DILMUN.KI — le même signe que qí dans qí-bí-ma ?',
+            opts: [
+              { id: 'honest', label: '🏝️ « Le cuivre de Dilmun (DILMUN.KI) est mauvais (NU DÙG) — échanger ! »', sub: 'Réponse honnête (+1 karma)', fb: '✅ <strong>Nigga-Nanna approuve :</strong> <em>« Enfin quelqu’un qui distingue le vrai cuivre de Dilmun d’un galet vert ! »</em>' },
+              { id: 'scam', label: '😏 « Cette croûte verte est une “patine artisanale de Dilmun”, +2 sicles ! »', sub: 'Excuse d’Ea-nāṣir (-1 karma)', fb: '🪙 <strong>Ea-nāṣir essuie une larme de fierté :</strong> <em>« Génie du marketing ! Patine de Dilmun ! Grave ça dans l’argile ! »</em>' },
+              { id: 'wrong', label: '🌊 « Tu vantes le beau temps sur l’île de Dilmun ! »', sub: 'Mauvaise lecture' }
+            ]
+          }
+        },
+        // Mission 4: NANNI
+        m4Speaker: 'La plainte légendaire de Nanni (BM 131236, ~1750 av. J.-C.)',
+        m4Tag: 'FINALE · 5 / 5 · La tablette du British Museum',
+        m4Text: '« Pour qui me prends-tu, pour me traiter avec un tel mépris ?! J’ai envoyé mon messager en territoire ennemi et tu lui montres un tas de rebuts en lui disant : C’EST À PRENDRE OU À LAISSER !! »',
+        m4Sub: 'Retourne la tablette au VERSO, vérifie URUDU NU DÙG et décide de son sort historique !',
+        m4Viewing: 'Face affichée :',
+        m4FrontLbl: 'RECTO (début de BM 131236)',
+        m4BackLbl: 'VERSO (le verdict cinglant)',
+        m4FlipToBack: '🔄 Retourner la tablette (verso)',
+        m4FlipToFront: '🔄 Retourner la tablette (recto)',
+        m4FrontTagL: 'BM 131236 · RECTO (lignes 1–3)',
+        m4FrontTagR: 'Ur, ~1750 av. J.-C.',
+        m4FrontHint: '👉 Retourne la tablette avec le bouton ci-dessus pour lire le verdict de Nanni sur le cuivre !',
+        m4BackTagL: 'BM 131236 · VERSO (verdict clé)',
+        m4BackTagR: 'Déchiffre tout le verdict !',
+        m4BackQuote: '« Désormais, je n’accepterai plus aucun cuivre de toi qui ne soit pas de bonne qualité — je choisirai et vérifierai chaque lingot moi-même dans ma propre cour ! »',
+        m4QuizTitle: '🏛️ Déchiffre le verdict & classe la tablette',
+        m4Q1: 'Que dit le verso (<code>URUDU NU DÙG</code>) ?',
+        m4Q1Ph: '— choisir la traduction —',
+        m4Q1Bad: '« Cuivre PAS-bon ! » (cuivre de mauvaise qualité)',
+        m4Q1Good: '« Le cuivre est excellent, envoie-en plus ! »',
+        m4Q1Silver: '« L’argent est tombé dans le fleuve. »',
+        m4Q2: 'Où classes-tu cette tablette ?',
+        m4Q2Ph: '— décider du sort de la tablette —',
+        m4Q2Room: '🔥 Dans la « salle des plaintes » secrète (fin historique)',
+        m4Q2Refund: '⚖️ Forcer Ea-nāṣir à rembourser l’argent à Nanni',
+        m4FinishBtn: 'Sceller le verdict final',
+        m4FbErrVerdict: '❌ Retourne la tablette au VERSO et touche les signes à côté du cuivre : <code>NU</code> (négation) et <code>DÙG</code> (bon).',
+        m4FbErrAction: '👉 Choisis aussi où classer la tablette !',
+        epiTitleHonest: '🏛️ Honorable scribe de l’Ur royale',
+        epiTitleScam: '🪙 Faussaire en chef du cartel du cuivre',
+        epiTitleMid: '📜 Scribe indépendant très malin',
+        epiTag: 'Campagne terminée !',
+        epiTextGood: '« Grâce à ton œil affûté, la vérité sur ce cuivre médiocre a enfin éclaté. Moi, Imgur-Sin et Arbituram te remercions — ma maison de commerce t’ouvre toujours ses portes ! »',
+        epiTextBad: '« Magnifique travail, associé ! Nanni, Arbituram et Imgur-Sin dorment tous dans l’arrière-salle. Que pourrait-il bien arriver — à moins que la maison ne brûle et les cuise en céramique pour l’éternité, haha ! »',
+        epiSub: (a, b) => `Signes débloqués dans le carnet : ${a} sur ${b}`,
+        epiCardTitle: '🏆 Diplôme de scribe d’Ur',
+        epiCardSub: 'La véritable histoire du n° 1 Old Street & de BM 131236',
+        epiP1: '<strong>Tu viens d’apprendre 15 vraies bases du cunéiforme paléo-babylonien !</strong> Des nombres <code>DIŠ</code> et <code>U</code> à la formule <code>a-na / qí-bí-ma / um-ma</code>, l’étoile divine <code>DINGIR</code>, l’île <code>DILMUN.KI</code>, <code>KÙ.BABBAR</code> (argent), <code>SUM</code> (donner) et le légendaire <code>URUDU NU DÙG</code>.',
+        epiP2: '🏺 <strong>Pourquoi les plaintes de Nanni, Imgur-Sin et Arbituram ont-elles survécu 3 750 ans ?</strong> Sir Leonard Woolley a fouillé la maison d’Ea-nāṣir à Ur dans les années 1920. Un incendie a probablement cuit les tablettes d’argile crue de son archive en céramique indestructible. Aujourd’hui, celle de Nanni repose au British Museum (BM 131236).',
+        epiGoSandbox: '🎨 Ouvrir l’atelier d’argile libre',
+        epiReplay: '🔁 Rejouer depuis la Mission 1',
+        sbSpeaker: 'Atelier cunéiforme (Argile libre)',
+        sbTag: 'Mode libre · Calame & Lumière',
+        sbText: '« Voici une belle plaque de la meilleure argile de l’Euphrate ! Écris au doigt, au stylet ou à la souris — le sens du geste choisit le clou automatiquement. Puis déplace la lampe à huile pour admirer les ombres ! »',
+        sbSub: 'Vers le bas = vertical · droite = horizontal · oblique = diagonal · tap court = chevron (10).',
+        sbModeLbl: 'Mode calame :',
+        sbTools: { auto: '✨ Auto (gestes)', V: '▼ Vertical', H: '▶ Horizontal', W: '◣ Chevron', D: '↘ Diagonal' },
+        sbCount: (n, val) => `Clous : ${n} (valeur : ${val})`,
+        sbCanvasPh: 'Touche ou glisse au doigt / stylet / souris pour graver tes propres clous…',
+        sbTip: 'Essaie de graver l’étoile <strong>DINGIR</strong> (vertical + horizontal + diagonaux) ou <strong>DÙG</strong> (4 chevrons en losange) !'
+      }
+    };
+
+    // =========================================================================
+    // 2. AUTHENTIC CUNEIFORM SIGN LIBRARY (15 SIGNS · CS, EN, DE, FR)
+    // =========================================================================
+    const SIGNS = {
+      DIS: {
+        id: 'DIS', translit: 'DIŠ',
+        wedges: [{ type: 'V', x: 50, y: 12, len: 76, w: 18 }],
+        t: {
+          cs: { meaning: '1 (jednička)', short: '1', category: 'Čísla', hint: 'Jeden prostý svislý vryp rákosem. Základ všeho počítání v Mezopotámii.', fact: 'Svislý klín znamenal 1 — a v šedesátkové soustavě podle kontextu také 60!', options: ['1 (jednička)', '10 (desítka)', 'Měď (ingot)'] },
+          en: { meaning: '1 (one)', short: '1', category: 'Numbers', hint: 'A single vertical press of the reed stylus. The foundation of all counting in Mesopotamia.', fact: 'A vertical wedge meant 1 — and in base-60 math, depending on context, also 60!', options: ['1 (one)', '10 (ten)', 'Copper (ingot)'] },
+          de: { meaning: '1 (Eins)', short: '1', category: 'Zahlen', hint: 'Ein einfacher senkrechter Eindruck mit dem Schilfgriffel. Die Basis allen Zählens.', fact: 'Ein senkrechter Keil bedeutete 1 — und im Sexagesimalsystem je nach Kontext auch 60!', options: ['1 (Eins)', '10 (Zehn)', 'Kupfer (Barren)'] },
+          fr: { meaning: '1 (un)', short: '1', category: 'Nombres', hint: 'Un simple clou vertical imprimé au calame. La base de tout calcul en Mésopotamie.', fact: 'Un clou vertical valait 1 — mais en base 60, selon le contexte, il pouvait aussi valoir 60 !', options: ['1 (un)', '10 (dix)', 'Cuivre (lingot)'] }
+        }
+      },
+      U: {
+        id: 'U', translit: 'U',
+        wedges: [{ type: 'W', x: 32, y: 50, size: 42 }],
+        t: {
+          cs: { meaning: '10 (desítka)', short: '10', category: 'Čísla', hint: 'Šipka (úhlový klín / Winkelhaken) vytlačená šikmo bokem rákosu.', fact: 'Úhlovému klínu říkají asyriologové německy „Winkelhaken“. Desítky se skládaly až do 50.', options: ['10 (desítka)', '1 (jednička)', 'Stříbro'] },
+          en: { meaning: '10 (ten)', short: '10', category: 'Numbers', hint: 'An arrowhead (corner wedge / Winkelhaken) stamped diagonally with the edge of the reed.', fact: 'Assyriologists call this corner wedge “Winkelhaken.” Up to five could be grouped (= 50).', options: ['10 (ten)', '1 (one)', 'Silver'] },
+          de: { meaning: '10 (Zehn)', short: '10', category: 'Zahlen', hint: 'Ein schräg eingedrückter Winkelhaken — der echte Fachbegriff der Assyriologie!', fact: 'Der deutsche Begriff „Winkelhaken“ wird in der Assyriologie weltweit verwendet.', options: ['10 (Zehn)', '1 (Eins)', 'Silber'] },
+          fr: { meaning: '10 (dix)', short: '10', category: 'Nombres', hint: 'Un chevron (clou oblique / Winkelhaken) imprimé avec l’arête du roseau.', fact: 'Les assyriologues emploient le mot allemand « Winkelhaken » pour ce chevron.', options: ['10 (dix)', '1 (un)', 'Argent'] }
+        }
+      },
+      MANA: {
+        id: 'MANA', translit: 'MA.NA',
+        wedges: [
+          { type: 'H', x: 4, y: 24, len: 38, w: 11 }, { type: 'H', x: 4, y: 48, len: 42, w: 11 },
+          { type: 'H', x: 4, y: 72, len: 38, w: 11 }, { type: 'V', x: 38, y: 56, len: 28, w: 9 },
+          { type: 'H', x: 52, y: 36, len: 22, w: 10 }, { type: 'H', x: 52, y: 64, len: 22, w: 10 },
+          { type: 'V', x: 74, y: 18, len: 64, w: 11 }, { type: 'H', x: 76, y: 50, len: 18, w: 10 }, { type: 'V', x: 92, y: 18, len: 64, w: 11 }
+        ],
+        t: {
+          cs: { meaning: 'mina (~0,5 kg)', short: 'mina', category: 'Váhy', hint: 'Dvojice znaků (MA + NA) za číslem na účtence. V Uru se tak vážila měď i vlna.', fact: 'Jedna starobabylonská mina měla zhruba 500 gramů. Šedesát min tvořilo talent (GÚ, ~30 kg).', options: ['mina (~0,5 kg)', 'den cesty', 'hliněný džbán'] },
+          en: { meaning: 'mina (~0.5 kg)', short: 'mina', category: 'Weights', hint: 'A pair of signs (MA + NA) right after a number on receipts. Used to weigh copper in Ur.', fact: 'One Old Babylonian mina weighed ~500 grams (1.1 lb). Sixty minas made one talent (~30 kg).', options: ['mina (~0.5 kg)', 'day’s journey', 'clay jar'] },
+          de: { meaning: 'Mine (~0,5 kg)', short: 'Mine', category: 'Gewichte', hint: 'Ein Zeichenpaar (MA + NA) direkt nach Zahlen auf Quittungen.', fact: 'Eine altbabylonische Mine wog etwa 500 Gramm. Sechzig Minen ergaben ein Talent (~30 kg).', options: ['Mine (~0,5 kg)', 'Tagesreise', 'Tonkrug'] },
+          fr: { meaning: 'mine (~0,5 kg)', short: 'mine', category: 'Poids', hint: 'Deux signes (MA + NA) placés après un nombre sur un reçu.', fact: 'Une mine paléo-babylonienne pesait environ 500 g. Soixante mines faisaient un talent (~30 kg).', options: ['mine (~0,5 kg)', 'jour de marche', 'jarre d’argile'] }
+        }
+      },
+      URUDU: {
+        id: 'URUDU', translit: 'URUDU',
+        wedges: [
+          { type: 'H', x: 12, y: 20, len: 74, w: 12 }, { type: 'H', x: 12, y: 80, len: 74, w: 12 },
+          { type: 'V', x: 22, y: 16, len: 68, w: 12 }, { type: 'V', x: 82, y: 16, len: 68, w: 12 },
+          { type: 'H', x: 30, y: 42, len: 40, w: 10 }, { type: 'H', x: 30, y: 60, len: 40, w: 10 }
+        ],
+        t: {
+          cs: { meaning: 'měď', short: 'měď', category: 'Zboží', hint: 'Vypadá trochu jako hranatý ingot kovu! Hlavní (a věčně reklamované) zboží Ea-nāṣira.', fact: 'Sumerogram URUDU (akádsky erûm) označoval měď dováženou po moři z Dilmunu.', options: ['měď', 'pivo', 'oslík'] },
+          en: { meaning: 'copper', short: 'copper', category: 'Goods', hint: 'Shaped a bit like a blocky metal ingot! Ea-nāṣir’s signature merchandise.', fact: 'The Sumerogram URUDU (Akkadian erûm) denoted copper shipped from Dilmun (modern Bahrain).', options: ['copper', 'beer', 'donkey'] },
+          de: { meaning: 'Kupfer', short: 'Kupfer', category: 'Waren', hint: 'Sieht fast wie ein kantiger Metallbarren aus! Ea-nāṣirs wichtigste Handelsware.', fact: 'Das Sumerogramm URUDU (akkadisch erûm) bezeichnete Kupfer aus Dilmun (heute Bahrain).', options: ['Kupfer', 'Bier', 'Esel'] },
+          fr: { meaning: 'cuivre', short: 'cuivre', category: 'Marchandise', hint: 'On dirait presque un lingot de métal ! La spécialité contestée d’Ea-nāṣir.', fact: 'Le sumérogramme URUDU (akkadien erûm) désignait le cuivre importé de Dilmun.', options: ['cuivre', 'bière', 'âne'] }
+        }
+      },
+      ANA: {
+        id: 'ANA', translit: 'a-na',
+        wedges: [
+          { type: 'V', x: 16, y: 14, len: 72, w: 11 }, { type: 'V', x: 30, y: 14, len: 72, w: 11 },
+          { type: 'V', x: 42, y: 20, len: 26, w: 9 }, { type: 'V', x: 42, y: 54, len: 26, w: 9 },
+          { type: 'H', x: 54, y: 36, len: 20, w: 10 }, { type: 'H', x: 54, y: 64, len: 20, w: 10 },
+          { type: 'V', x: 76, y: 16, len: 68, w: 11 }, { type: 'V', x: 91, y: 16, len: 68, w: 11 }
+        ],
+        t: {
+          cs: { meaning: 'Pro … (komu)', short: 'Pro', category: 'Dopis', hint: 'Úplně první slovo každého starobabylonského dopisu: znak A (voda) + NA.', fact: 'Znak A původně zobrazoval vlnky vody. Kombinace a-na znamená „k / pro“ a uvádí adresáta.', options: ['Pro … (komu)', 'Zničit ihned', 'Děkuji mnohokrát'] },
+          en: { meaning: 'To … (recipient)', short: 'To', category: 'Letter', hint: 'The very first word of every Old Babylonian letter: sign A (water) + NA.', fact: 'Sign A originally depicted ripples of water. Together, a-na means “to” and names the recipient.', options: ['To … (recipient)', 'Destroy immediately', 'Thank you kindly'] },
+          de: { meaning: 'An … (Empfänger)', short: 'An', category: 'Brief', hint: 'Das allererste Wort jedes altbabylonischen Briefs: Zeichen A (Wasser) + NA.', fact: 'Das Zeichen A stellte Wasserwellen dar. a-na bedeutet „zu / an“ und nennt den Empfänger.', options: ['An … (Empfänger)', 'Sofort vernichten', 'Herzlichen Dank'] },
+          fr: { meaning: 'À … (destinataire)', short: 'À', category: 'Lettre', hint: 'Le tout premier mot de chaque lettre paléo-babylonienne : signe A (eau) + NA.', fact: 'Le signe A représentait des vagues d’eau. Ensemble, a-na signifie « à » (destinataire).', options: ['À … (destinataire)', 'Détruire sur-le-champ', 'Merci infiniment'] }
+        }
+      },
+      QIBIMA: {
+        id: 'QIBIMA', translit: 'qí-bí-ma',
+        wedges: [
+          { type: 'D', x: 8, y: 48, len: 26, w: 10 }, { type: 'U', x: 8, y: 52, len: 26, w: 10 },
+          { type: 'H', x: 16, y: 42, len: 22, w: 9 }, { type: 'H', x: 16, y: 58, len: 22, w: 9 },
+          { type: 'W', x: 32, y: 50, size: 18 },
+          { type: 'H', x: 48, y: 32, len: 22, w: 10 }, { type: 'H', x: 48, y: 66, len: 22, w: 10 }, { type: 'V', x: 66, y: 20, len: 60, w: 10 },
+          { type: 'H', x: 75, y: 26, len: 22, w: 9 }, { type: 'H', x: 75, y: 50, len: 22, w: 9 }, { type: 'H', x: 75, y: 74, len: 22, w: 9 }
+        ],
+        t: {
+          cs: { meaning: 'promluv: (vyřiď)', short: 'promluv:', category: 'Dopis', hint: 'Druhý řádek každého dopisu! Posel tabulku nahlas četl, proto rozkaz „promluv!“ Začíná kosočtvercem KI.', fact: 'První znak KI zároveň slouží za názvy měst a zemí (jako DILMUN.KI nebo Ur-KI).', options: ['promluv: (vyřiď)', 'zaplať ihned', 'podepsáno král'] },
+          en: { meaning: 'speak: (say aloud)', short: 'speak:', category: 'Letter', hint: 'Line two of every letter! Messengers read tablets aloud — starts with the diamond sign KI.', fact: 'Its first sign KI also serves as the determinative after cities and lands (like DILMUN.KI).', options: ['speak: (say aloud)', 'pay at once', 'signed by the king'] },
+          de: { meaning: 'sprich: (lies vor)', short: 'sprich:', category: 'Brief', hint: 'Die zweite Zeile jedes Briefs! Boten lasen Tafeln laut vor — beginnt mit der Raute KI.', fact: 'Das erste Zeichen KI markiert zugleich Städte und Länder (wie DILMUN.KI oder Ur-KI).', options: ['sprich: (lies vor)', 'sofort zahlen', 'gez. der König'] },
+          fr: { meaning: 'parle : (dis)', short: 'parle :', category: 'Lettre', hint: 'La deuxième ligne de toute lettre ! Le messager lisait à voix haute — commence par le losange KI.', fact: 'Son premier signe KI sert aussi de déterminatif pour les villes et pays (ex. DILMUN.KI).', options: ['parle : (dis)', 'paie aussitôt', 'signé le roi'] }
+        }
+      },
+      UMMA: {
+        id: 'UMMA', translit: 'um-ma',
+        wedges: [
+          { type: 'H', x: 8, y: 24, len: 42, w: 10 }, { type: 'H', x: 8, y: 50, len: 42, w: 10 }, { type: 'H', x: 8, y: 76, len: 42, w: 10 },
+          { type: 'V', x: 20, y: 18, len: 64, w: 10 }, { type: 'V', x: 46, y: 18, len: 64, w: 10 },
+          { type: 'H', x: 60, y: 24, len: 34, w: 10 }, { type: 'H', x: 60, y: 50, len: 34, w: 10 }, { type: 'H', x: 60, y: 76, len: 34, w: 10 }, { type: 'V', x: 88, y: 56, len: 26, w: 9 }
+        ],
+        t: {
+          cs: { meaning: 'takto praví … (od koho)', short: 'takto praví', category: 'Dopis', hint: 'Třetí klíčová formule dopisu — hned za ní stojí jméno odesílatele!', fact: 'Díky trojici „a-na / qí-bí-ma / um-ma“ rozlišíš adresáta a odesílatele v tisících tabulek.', options: ['takto praví … (od koho)', 's přáním hezkého dne', 'přísně tajné'] },
+          en: { meaning: 'thus says … (sender)', short: 'thus says', category: 'Letter', hint: 'The third key formula of every letter — the sender’s name comes right after it!', fact: 'With “a-na / qí-bí-ma / um-ma” you can spot recipient and sender on thousands of real tablets.', options: ['thus says … (sender)', 'have a lovely day', 'top secret'] },
+          de: { meaning: 'so spricht … (Absender)', short: 'so spricht', category: 'Brief', hint: 'Die dritte Schlüsselformel jedes Briefs — direkt danach steht der Absender!', fact: 'Mit „a-na / qí-bí-ma / um-ma“ erkennst du Empfänger und Absender auf tausenden echten Tafeln.', options: ['so spricht … (Absender)', 'schönen Tag noch', 'streng geheim'] },
+          fr: { meaning: 'ainsi dit … (expéditeur)', short: 'ainsi dit', category: 'Lettre', hint: 'La troisième formule clé de toute lettre — le nom de l’expéditeur suit juste après !', fact: 'Avec « a-na / qí-bí-ma / um-ma », tu repères destinataire et expéditeur sur des milliers de tablettes.', options: ['ainsi dit … (expéditeur)', 'bonne journée', 'secret absolu'] }
+        }
+      },
+      EANASIR: {
+        id: 'EANASIR', translit: 'e-a-na-ṣi-ir',
+        wedges: [
+          { type: 'H', x: 4, y: 22, len: 24, w: 9 }, { type: 'H', x: 4, y: 40, len: 24, w: 9 },
+          { type: 'V', x: 10, y: 48, len: 34, w: 9 }, { type: 'V', x: 22, y: 48, len: 34, w: 9 },
+          { type: 'V', x: 34, y: 18, len: 64, w: 9 }, { type: 'V', x: 44, y: 18, len: 64, w: 9 },
+          { type: 'H', x: 52, y: 38, len: 14, w: 9 }, { type: 'V', x: 66, y: 20, len: 60, w: 9 },
+          { type: 'W', x: 74, y: 36, size: 16 }, { type: 'H', x: 74, y: 64, len: 22, w: 9 }, { type: 'V', x: 92, y: 22, len: 56, w: 9 }
+        ],
+        t: {
+          cs: { meaning: 'Ea-nāṣir (tvůj šéf)', short: 'Ea-nāṣir', category: 'Jména', hint: 'Začíná znakem E a A. Znamená „Bůh Ea je ochránce“ — jen ne svých zákazníků.', fact: 'Na tabulce BM 131236 je jméno zapsáno slabičně jako e-a-na-ṣi-ir.', options: ['Ea-nāṣir (tvůj šéf)', 'Král Chammurapi', 'Město Ur'] },
+          en: { meaning: 'Ea-nāṣir (your boss)', short: 'Ea-nāṣir', category: 'Names', hint: 'Starts with E and A. Means “God Ea is protector” — just not of his customers.', fact: 'On tablet BM 131236, his name is spelled syllabically as e-a-na-ṣi-ir.', options: ['Ea-nāṣir (your boss)', 'King Hammurabi', 'City of Ur'] },
+          de: { meaning: 'Ea-nāṣir (dein Chef)', short: 'Ea-nāṣir', category: 'Namen', hint: 'Beginnt mit E und A. Bedeutet „Gott Ea ist Beschützer“ — leider nicht für Kunden.', fact: 'Auf Tafel BM 131236 ist der Name silbisch als e-a-na-ṣi-ir geschrieben.', options: ['Ea-nāṣir (dein Chef)', 'König Hammurapi', 'Stadt Ur'] },
+          fr: { meaning: 'Ea-nāṣir (ton patron)', short: 'Ea-nāṣir', category: 'Noms', hint: 'Commence par E et A. Signifie « Le dieu Ea protège » — mais pas ses clients.', fact: 'Sur la tablette BM 131236, son nom s’écrit phonétiquement e-a-na-ṣi-ir.', options: ['Ea-nāṣir (ton patron)', 'Le roi Hammurabi', 'La ville d’Ur'] }
+        }
+      },
+      NANNI: {
+        id: 'NANNI', translit: 'na-an-ni',
+        wedges: [
+          { type: 'H', x: 6, y: 36, len: 20, w: 10 }, { type: 'H', x: 6, y: 64, len: 20, w: 10 }, { type: 'V', x: 28, y: 18, len: 64, w: 10 },
+          { type: 'H', x: 38, y: 50, len: 26, w: 10 }, { type: 'V', x: 51, y: 20, len: 60, w: 10 }, { type: 'D', x: 42, y: 30, len: 18, w: 8 },
+          { type: 'H', x: 68, y: 34, len: 24, w: 10 }, { type: 'H', x: 68, y: 66, len: 24, w: 10 }, { type: 'V', x: 84, y: 18, len: 64, w: 10 }, { type: 'W', x: 72, y: 50, size: 15 }
+        ],
+        t: {
+          cs: { meaning: 'Nanni (rozzuřený klient)', short: 'Nanni', category: 'Jména', hint: 'Autor nejslavnější reklamace lidských dějin! Končí znakem NI (+ a šipka).', fact: 'Nanni poslal Gimil-Sina přes nepřátelské území — a dostal místo mědi urážku.', options: ['Nanni (rozzuřený klient)', 'Gimil-Sin (posel)', 'Bůh Šamaš'] },
+          en: { meaning: 'Nanni (furious customer)', short: 'Nanni', category: 'Names', hint: 'Author of history’s most famous complaint! Ends with sign NI (+ and corner wedge).', fact: 'Nanni sent Gimil-Sin through enemy territory — and got bad copper and insults.', options: ['Nanni (furious customer)', 'Gimil-Sin (messenger)', 'God Shamash'] },
+          de: { meaning: 'Nanni (wütender Kunde)', short: 'Nanni', category: 'Namen', hint: 'Verfasser der berühmtesten Reklamation der Geschichte! Endet auf NI (+ und Winkelhaken).', fact: 'Nanni schickte Gimil-Sin durch Feindesland — und bekam schlechte Barren und Spott.', options: ['Nanni (wütender Kunde)', 'Gimil-Sin (Bote)', 'Gott Schamasch'] },
+          fr: { meaning: 'Nanni (client furieux)', short: 'Nanni', category: 'Noms', hint: 'L’auteur de la plus célèbre plainte de l’Histoire ! Finit par NI (+ et chevron).', fact: 'Nanni envoya Gimil-Sin en territoire ennemi — et ne reçut que mépris et rebuts.', options: ['Nanni (client furieux)', 'Gimil-Sin (messager)', 'Le dieu Shamash'] }
+        }
+      },
+      // --- 4 NEW SIGNS FROM THE ANGRY CUSTOMERS MISSION! ---
+      DINGIR: {
+        id: 'DINGIR', translit: 'DINGIR (d)',
+        wedges: [
+          { type: 'V', x: 50, y: 10, len: 80, w: 14 },
+          { type: 'H', x: 10, y: 50, len: 80, w: 14 },
+          { type: 'D', x: 20, y: 24, len: 68, w: 12 },
+          { type: 'U', x: 20, y: 76, len: 68, w: 12 }
+        ],
+        t: {
+          cs: { meaning: 'bůh / nebe (hvězda)', short: 'bůh ★', category: 'Ur & Bohové', hint: 'Ikonická mezopotamská hvězda! Stojí jako tichá značka (determinativ) před každým jménem boha — např. měsíčního boha Sîna ve jménu Imgur-Sîn.', fact: 'Znak AN / DINGIR je jedním z nejstarších symbolů lidstva (přes 5000 let) — z piktogramu osmicípé hvězdy na noční obloze.', options: ['bůh / nebe (hvězda)', 'plachetnice', 'rozbitý džbán'] },
+          en: { meaning: 'god / sky (star)', short: 'god ★', category: 'Ur & Gods', hint: 'The iconic Mesopotamian star! Placed as a silent determinative before every god’s name — like moon god Sîn in Imgur-Sîn.', fact: 'AN / DINGIR is one of humanity’s oldest signs (5,000+ years old), originating from a pictogram of an eight-pointed star.', options: ['god / sky (star)', 'sailing boat', 'broken jar'] },
+          de: { meaning: 'Gott / Himmel (Stern)', short: 'Gott ★', category: 'Ur & Götter', hint: 'Der berühmte mesopotamische Stern! Steht als stummes Determinativ vor jedem Götternamen — wie beim Mondgott Sîn in Imgur-Sîn.', fact: 'AN / DINGIR zählt zu den ältesten Schriftzeichen der Menschheit (über 5.000 Jahre) und zeigt ursprünglich einen Stern.', options: ['Gott / Himmel (Stern)', 'Segelschiff', 'zerbrochener Krug'] },
+          fr: { meaning: 'dieu / ciel (étoile)', short: 'dieu ★', category: 'Ur & Dieux', hint: 'L’étoile mésopotamienne emblématique ! Déterminatif muet devant chaque nom divin — comme le dieu lune Sîn dans Imgur-Sîn.', fact: 'AN / DINGIR est l’un des plus vieux signes de l’humanité (plus de 5 000 ans), né du pictogramme d’une étoile.', options: ['dieu / ciel (étoile)', 'voilier', 'jarre brisée'] }
+        }
+      },
+      KUBABBAR: {
+        id: 'KUBABBAR', translit: 'KÙ.BABBAR',
+        wedges: [
+          // KÙ (pure/precious)
+          { type: 'H', x: 6, y: 24, len: 36, w: 10 }, { type: 'H', x: 6, y: 74, len: 36, w: 10 },
+          { type: 'V', x: 14, y: 18, len: 64, w: 10 }, { type: 'V', x: 38, y: 18, len: 64, w: 10 },
+          { type: 'W', x: 20, y: 50, size: 16 },
+          // BABBAR / UD (white/shining sun)
+          { type: 'W', x: 52, y: 50, size: 42 },
+          { type: 'H', x: 68, y: 50, len: 24, w: 10 }
+        ],
+        t: {
+          cs: { meaning: 'stříbro (platidlo)', short: 'stříbro', category: 'Zboží', hint: 'Doslova „lesklý / bílý kov“ (KÙ + slunce BABBAR). Imgur-Sin i Nanni jím platili Ea-nāṣirovi za měď!', fact: 'V Uru ještě neexistovaly mince — platilo se váženými kousky stříbra (akádsky kaspum) v šekelech a minách.', options: ['stříbro (platidlo)', 'obilí', 'datlové víno'] },
+          en: { meaning: 'silver (payment)', short: 'silver', category: 'Goods', hint: 'Literally “shining / white metal” (KÙ + bright sun BABBAR). What Imgur-Sin and Nanni paid Ea-nāṣir!', fact: 'Coins didn’t exist yet in Ur — merchants paid in weighed hacksilver (Akkadian kaspum) measured in shekels and minas.', options: ['silver (payment)', 'barley', 'date wine'] },
+          de: { meaning: 'Silber (Zahlungsmittel)', short: 'Silber', category: 'Waren', hint: 'Wörtlich „glänzendes / weißes Metall“ (KÙ + strahlende Sonne BABBAR). Damit zahlten Imgur-Sin und Nanni!', fact: 'Münzen gab es in Ur noch nicht — bezahlt wurde mit gewogenem Hacksilber (akkadisch kaspum) in Schekeln.', options: ['Silber (Zahlungsmittel)', 'Gerste', 'Dattelwein'] },
+          fr: { meaning: 'argent (paiement)', short: 'argent', category: 'Marchandise', hint: 'Littéralement « métal brillant / blanc » (KÙ + soleil BABBAR). Ce qu’Imgur-Sin et Nanni versaient à Ea-nāṣir !', fact: 'Les pièces n’existaient pas encore à Ur : on payait en fragments d’argent pesés (akkadien kaspum).', options: ['argent (paiement)', 'orge', 'vin de dattes'] }
+        }
+      },
+      SUM: {
+        id: 'SUM', translit: 'SUM',
+        wedges: [
+          { type: 'W', x: 10, y: 34, size: 22 }, { type: 'W', x: 10, y: 66, size: 22 },
+          { type: 'H', x: 34, y: 34, len: 46, w: 12 }, { type: 'H', x: 34, y: 66, len: 46, w: 12 },
+          { type: 'V', x: 82, y: 14, len: 72, w: 14 }
+        ],
+        t: {
+          cs: { meaning: 'dát / dodat', short: 'dodat', category: 'Obchod', hint: 'Klíčové obchodní sloveso na každé účtence! Když před ním stojí NU (ne-), znamená to, že zboží vůbec nedorazilo.', fact: 'Sumerogram SUM (akádsky nadānum = dát) najdeš na stovkách smluv z Uru — a v Arbituramově dopise (UET 5 7) právě v rozzlobeném „proč jsi nedal?!“.', options: ['dát / dodat', 'spát', 'plavat'] },
+          en: { meaning: 'give / deliver', short: 'deliver', category: 'Trade', hint: 'The key trade verb on every receipt! Put NU (not) before it and it means the goods were never delivered.', fact: 'Sumerogram SUM (Akkadian nadānum, “to give”) appears on hundreds of Ur contracts — and in Arbituram’s angry letter UET 5 7!', options: ['give / deliver', 'sleep', 'swim'] },
+          de: { meaning: 'geben / liefern', short: 'liefern', category: 'Handel', hint: 'Das zentrale Handelsverb jeder Quittung! Steht NU (nicht) davor, kam die Ware nie an.', fact: 'Das Sumerogramm SUM (akkadisch nadānum = geben) steht auf hunderten Ur-Verträgen — und in Arbiturams wütendem Brief UET 5 7!', options: ['geben / liefern', 'schlafen', 'schwimmen'] },
+          fr: { meaning: 'donner / livrer', short: 'livrer', category: 'Commerce', hint: 'Le verbe clé de tout reçu commercial ! Précédé de NU (pas), cela veut dire que rien n’a été livré.', fact: 'Le sumérogramme SUM (akkadien nadānum, « donner ») revient dans des centaines de contrats d’Ur — dont la lettre furieuse d’Arbituram (UET 5 7) !', options: ['donner / livrer', 'dormir', 'nager'] }
+        }
+      },
+      DILMUN: {
+        id: 'DILMUN', translit: 'DILMUN.KI',
+        wedges: [
+          // DILMUN (left)
+          { type: 'H', x: 6, y: 30, len: 38, w: 10 }, { type: 'H', x: 6, y: 70, len: 38, w: 10 },
+          { type: 'V', x: 18, y: 18, len: 64, w: 10 }, { type: 'V', x: 38, y: 18, len: 64, w: 10 },
+          { type: 'W', x: 22, y: 50, size: 15 },
+          // KI place determinative (right — recognizable diamond!)
+          { type: 'D', x: 52, y: 48, len: 26, w: 10 }, { type: 'U', x: 52, y: 52, len: 26, w: 10 },
+          { type: 'H', x: 60, y: 42, len: 22, w: 9 }, { type: 'H', x: 60, y: 58, len: 22, w: 9 },
+          { type: 'W', x: 76, y: 50, size: 18 }
+        ],
+        t: {
+          cs: { meaning: 'Dilmun (ostrov mědi)', short: 'Dilmun', category: 'Ur & Bohové', hint: 'Končí kosočtvercem KI (= místo/země)! Legendární ostrovní přístav v Perském zálivu (dnešní Bahrajn), odkud Ea-nāṣir vozil měď.', fact: 'Obchodníci z Uru tvořili cech „alik Tilmun“ (ti, kdo plují do Dilmunu). Právě tam Ea-nāṣir nakupoval měď původem z Ománu.', options: ['Dilmun (ostrov mědi)', 'Babylon', 'Řeka Eufrat'] },
+          en: { meaning: 'Dilmun (copper island)', short: 'Dilmun', category: 'Ur & Gods', hint: 'Ends with the diamond sign KI (= place/land)! The legendary Persian Gulf trading hub (modern Bahrain) where Ea-nāṣir bought copper.', fact: 'Ur’s sea merchants formed a guild called “alik Tilmun” (those who travel to Dilmun), importing Omani copper via Bahrain.', options: ['Dilmun (copper island)', 'Babylon', 'Euphrates River'] },
+          de: { meaning: 'Dilmun (Kupferinsel)', short: 'Dilmun', category: 'Ur & Götter', hint: 'Endet auf die Raute KI (= Ort/Land)! Der legendäre Insel-Handelshafen im Persischen Golf (heute Bahrain).', fact: 'Die Seehändler von Ur bildeten die Gilde „alik Tilmun“ (die nach Dilmun fahren) — dort kaufte Ea-nāṣir sein Kupfer.', options: ['Dilmun (Kupferinsel)', 'Babylon', 'Fluss Euphrat'] },
+          fr: { meaning: 'Dilmun (île du cuivre)', short: 'Dilmun', category: 'Ur & Dieux', hint: 'Se termine par le losange KI (= lieu/pays) ! Le port mythique du golfe Persique (Bahreïn actuel) où Ea-nāṣir achetait le cuivre.', fact: 'Les marchands d’Ur formaient la guilde « alik Tilmun » (ceux qui voguent vers Dilmun) pour importer le cuivre d’Oman.', options: ['Dilmun (île du cuivre)', 'Babylone', 'Le fleuve Euphrate'] }
+        }
+      },
+      NU: {
+        id: 'NU', translit: 'NU',
+        wedges: [
+          { type: 'H', x: 10, y: 44, len: 80, w: 15 },
+          { type: 'D', x: 46, y: 22, len: 58, w: 14 }
+        ],
+        t: {
+          cs: { meaning: 'ne- (zápor)', short: 'NE-', category: 'Hodnocení', hint: 'Jeden dlouhý vodorovný klín přeškrtnutý šikmým klínem — vypadá to skoro jako „škrtnuto“!', fact: 'Sumerogram NU (akádsky ul / lā) je jeden z nejjednodušších znaků klínového písma.', options: ['ne- (zápor)', 'výborný', 'velmi drahý'] },
+          en: { meaning: 'not (negation)', short: 'NOT', category: 'Quality', hint: 'One long horizontal wedge slashed by a diagonal — looks almost like “crossed out”!', fact: 'The Sumerogram NU (Akkadian ul / lā) is one of the simplest cuneiform signs.', options: ['not (negation)', 'excellent', 'very expensive'] },
+          de: { meaning: 'nicht (Verneinung)', short: 'NICHT', category: 'Qualität', hint: 'Ein langer waagerechter Keil, durchgestrichen von einem schrägen — sieht aus wie „gestrichen“!', fact: 'Das Sumerogramm NU (akkadisch ul / lā) ist eines der einfachsten Keilschriftzeichen.', options: ['nicht (Verneinung)', 'ausgezeichnet', 'sehr teuer'] },
+          fr: { meaning: 'ne… pas (négation)', short: 'PAS', category: 'Qualité', hint: 'Un long clou horizontal barré par un clou diagonal — on dirait une rature !', fact: 'Le sumérogramme NU (akkadien ul / lā) est l’un des signes les plus simples du cunéiforme.', options: ['ne… pas (négation)', 'excellent', 'très cher'] }
+        }
+      },
+      DUG: {
+        id: 'DUG', translit: 'DÙG',
+        wedges: [
+          { type: 'W', x: 38, y: 26, size: 24 }, { type: 'W', x: 20, y: 50, size: 24 },
+          { type: 'W', x: 56, y: 50, size: 24 }, { type: 'W', x: 38, y: 74, size: 24 }
+        ],
+        t: {
+          cs: { meaning: 'dobrý / kvalitní', short: 'dobrá', category: 'Hodnocení', hint: 'Čtyři úhlové klíny složené do elegantního kosočtverce (znak HI / DÙG).', fact: 'Znak DÙG (akádsky ṭābum) znamená „dobrý, sladký, prvotřídní“ — pravý opak Ea-nāṣirovy mědi!', options: ['dobrý / kvalitní', 'rozbitý', 'těžký'] },
+          en: { meaning: 'good / fine quality', short: 'good', category: 'Quality', hint: 'Four corner wedges arranged in an elegant diamond (sign HI / DÙG).', fact: 'Sign DÙG (Akkadian ṭābum) means “good, sweet, fine” — the exact opposite of Ea-nāṣir’s copper!', options: ['good / fine quality', 'broken', 'heavy'] },
+          de: { meaning: 'gut / hochwertig', short: 'gut', category: 'Qualität', hint: 'Vier Winkelhaken als elegante Raute (Zeichen HI / DÙG).', fact: 'Das Zeichen DÙG (akkadisch ṭābum) bedeutet „gut, süß, erstklassig“.', options: ['gut / hochwertig', 'kaputt', 'schwer'] },
+          fr: { meaning: 'bon / de qualité', short: 'bon', category: 'Qualité', hint: 'Quatre chevrons disposés en losange élégant (signe HI / DÙG).', fact: 'Le signe DÙG (akkadien ṭābum) signifie « bon, doux, de premier choix ».', options: ['bon / de qualité', 'cassé', 'lourd'] }
+        }
+      }
+    };
+
+    const SIGN_ORDER = ['DIS', 'U', 'MANA', 'URUDU', 'ANA', 'QIBIMA', 'UMMA', 'EANASIR', 'NANNI', 'DINGIR', 'KUBABBAR', 'SUM', 'DILMUN', 'NU', 'DUG'];
+
+    const CUSTOMERS_DEF = [
+      {
+        id: 'imgursin',
+        avatar: 'imgursin',
+        rows: [
+          ['UMMA', 'DINGIR'],
+          ['KUBABBAR', 'URUDU', 'DUG']
+        ],
+        unlockOnSolve: ['DINGIR', 'KUBABBAR', 'DUG']
+      },
+      {
+        id: 'arbituram',
+        avatar: 'arbituram',
+        rows: [
+          ['U', 'U', 'MANA', 'URUDU'],
+          ['NU', 'SUM']
+        ],
+        unlockOnSolve: ['NU', 'SUM']
+      },
+      {
+        id: 'niggananna',
+        avatar: 'niggananna',
+        rows: [
+          ['DILMUN', 'URUDU'],
+          ['NU', 'DUG']
+        ],
+        unlockOnSolve: ['DILMUN', 'NU', 'DUG']
+      }
+    ];
+
+    function T() { return I18N[state.lang] || I18N.cs; }
+    function signText(signId) { return SIGNS[signId].t[state.lang] || SIGNS[signId].t.cs; }
+
+    // =========================================================================
+    // 3. EXPRESSIVE SVG PORTRAITS (NOW WITH IMGUR-SIN, ARBITURAM & NIGGA-NANNA!)
+    // =========================================================================
+    function getAvatarSVG(character) {
+      if (character === 'eanasir') {
+        return `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <rect width="80" height="80" fill="#f5dfb9"/>
+          <path d="M10 80 Q15 56 40 56 Q65 56 70 80 Z" fill="#8f3d24"/>
+          <path d="M22 60 L58 60 L54 80 L26 80 Z" fill="#b55433"/>
+          <ellipse cx="40" cy="36" rx="17" ry="19" fill="#d99b6c"/>
+          <rect x="22" y="21" width="36" height="7" rx="3" fill="#2d6a6b"/>
+          <rect x="22" y="24" width="36" height="2" fill="#e8be63"/>
+          <path d="M23 41 Q23 64 40 66 Q57 64 57 41 Q49 48 40 48 Q31 48 23 41 Z" fill="#2b1e17"/>
+          <circle cx="31" cy="54" r="3.5" fill="#3e2c22"/><circle cx="40" cy="56" r="3.5" fill="#3e2c22"/><circle cx="49" cy="54" r="3.5" fill="#3e2c22"/>
+          <path d="M33 43 Q42 48 49 41" stroke="#fff6e6" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <circle cx="33" cy="34" r="2.6" fill="#1e1410"/><circle cx="47" cy="34" r="2.6" fill="#1e1410"/>
+          <path d="M28 29 Q33 27 38 30" stroke="#2b1e17" stroke-width="2.4" fill="none"/>
+          <path d="M42 30 Q47 26 52 29" stroke="#2b1e17" stroke-width="2.4" fill="none"/>
+          <polygon points="58,64 74,60 76,72 60,76" fill="#5e8c68" stroke="#36573e" stroke-width="1.5"/>
+        </svg>`;
+      }
+      if (character === 'nanni') {
+        return `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <rect width="80" height="80" fill="#f6c7b6"/>
+          <path d="M12 14 L20 20 M68 14 L60 20 M66 28 L74 26" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M10 80 Q15 56 40 56 Q65 56 70 80 Z" fill="#334c6b"/>
+          <ellipse cx="40" cy="36" rx="17" ry="19" fill="#d88a68"/>
+          <path d="M22 30 Q24 14 40 14 Q56 14 58 30 Q49 23 40 23 Q31 23 22 30 Z" fill="#2a1f1b"/>
+          <path d="M23 43 L25 65 L55 65 L57 43 Q48 48 40 48 Q32 48 23 43 Z" fill="#2a1f1b"/>
+          <path d="M27 29 L38 33" stroke="#1e120e" stroke-width="3" stroke-linecap="round"/>
+          <path d="M53 29 L42 33" stroke="#1e120e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="35" r="2.5" fill="#1e120e"/><circle cx="47" cy="35" r="2.5" fill="#1e120e"/>
+          <ellipse cx="40" cy="45" rx="6" ry="4" fill="#6b1a14"/>
+        </svg>`;
+      }
+      if (character === 'imgursin') {
+        // Older wealthy merchant with silver crescent moon amulet & outraged expression
+        return `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <rect width="80" height="80" fill="#e6ddf0"/>
+          <path d="M62 12 A9 9 0 1 0 70 25 A7 7 0 1 1 62 12 Z" fill="#7c5fa8"/>
+          <path d="M10 80 Q15 56 40 56 Q65 56 70 80 Z" fill="#4f3b6e"/>
+          <ellipse cx="40" cy="36" rx="17" ry="18" fill="#dba27b"/>
+          <path d="M23 29 Q25 14 40 14 Q55 14 57 29 Q48 22 40 22 Q32 22 23 29 Z" fill="#6d6875"/>
+          <path d="M24 42 Q26 64 40 65 Q54 64 56 42 Q48 47 40 47 Q32 47 24 42 Z" fill="#6d6875"/>
+          <path d="M28 29 L38 32" stroke="#2d2633" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M52 29 L42 32" stroke="#2d2633" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="33" cy="35" r="2.5" fill="#1f1a24"/><circle cx="47" cy="35" r="2.5" fill="#1f1a24"/>
+          <path d="M34 45 Q40 41 46 45" stroke="#4a1d1d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <circle cx="62" cy="68" r="8" fill="#c0c5ce" stroke="#65737e" stroke-width="1.5"/>
+          <text x="62" y="71" font-size="9" text-anchor="middle" fill="#343d46" font-weight="bold">Ag</text>
+        </svg>`;
+      }
+      if (character === 'arbituram') {
+        // Impatient merchant tapping foot, steam puff, glaring eyes
+        return `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <rect width="80" height="80" fill="#fde3c8"/>
+          <circle cx="15" cy="18" r="5" fill="#fff" opacity="0.85"/><circle cx="21" cy="14" r="4" fill="#fff" opacity="0.85"/>
+          <path d="M10 80 Q15 56 40 56 Q65 56 70 80 Z" fill="#9c4a1a"/>
+          <ellipse cx="40" cy="37" rx="17" ry="18" fill="#d99468"/>
+          <path d="M21 26 L59 26 L56 17 Q40 12 24 17 Z" fill="#b86b24"/>
+          <path d="M25 44 L29 62 L51 62 L55 44 Q46 48 40 48 Q34 48 25 44 Z" fill="#3b2518"/>
+          <line x1="27" y1="31" x2="38" y2="33" stroke="#24150d" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="53" y1="31" x2="42" y2="33" stroke="#24150d" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="33" cy="36" r="2.5" fill="#1e120b"/><circle cx="47" cy="36" r="2.5" fill="#1e120b"/>
+          <rect x="33" y="43" width="14" height="4.5" rx="2" fill="#fff3e0" stroke="#3b2518" stroke-width="1.2"/>
+        </svg>`;
+      }
+      if (character === 'niggananna') {
+        // Sunburned sea courier from Dilmun with sea scarf & crumbling green rock
+        return `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <rect width="80" height="80" fill="#cdeae8"/>
+          <path d="M0 64 Q15 58 30 64 T60 64 T80 64 L80 80 L0 80 Z" fill="#3a8b99" opacity="0.35"/>
+          <path d="M12 80 Q16 57 40 57 Q64 57 68 80 Z" fill="#1f6f78"/>
+          <ellipse cx="40" cy="36" rx="16" ry="18" fill="#c9845b"/>
+          <path d="M22 28 Q40 11 58 28 L55 32 Q40 22 25 32 Z" fill="#e0a93b"/>
+          <path d="M26 44 Q40 60 54 44 Q46 49 40 49 Q34 49 26 44 Z" fill="#2b1e16"/>
+          <path d="M28 30 L37 33 M52 30 L43 33" stroke="#21140d" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="33" cy="36" r="2.4" fill="#1a0f09"/><circle cx="47" cy="36" r="2.4" fill="#1a0f09"/>
+          <path d="M35 45 Q40 42 45 45" stroke="#5e1b14" stroke-width="2.3" fill="none"/>
+          <polygon points="55,63 67,58 72,69 59,74" fill="#6f9c74" stroke="#3b5e40" stroke-width="1.5"/>
+          <path d="M61 61 L64 71" stroke="#3b5e40" stroke-width="1.2"/>
+        </svg>`;
+      }
+      // gimil-sin
+      return `<svg viewBox="0 0 80 80" class="w-full h-full">
+        <rect width="80" height="80" fill="#dce7f2"/>
+        <path d="M12 80 Q16 58 40 58 Q64 58 68 80 Z" fill="#7c6852"/>
+        <ellipse cx="40" cy="37" rx="16" ry="18" fill="#d6a077"/>
+        <path d="M24 31 Q26 17 40 17 Q54 17 56 31 Q46 25 40 25 Q32 25 24 31 Z" fill="#3f2d21"/>
+        <path d="M59 24 Q64 31 59 35 Q54 31 59 24 Z" fill="#5da9e9"/>
+        <circle cx="33" cy="36" r="2.3" fill="#221712"/><circle cx="47" cy="36" r="2.3" fill="#221712"/>
+        <path d="M29 32 Q33 34 37 32" stroke="#3f2d21" stroke-width="1.8" fill="none"/>
+        <path d="M43 32 Q47 34 51 32" stroke="#3f2d21" stroke-width="1.8" fill="none"/>
+        <path d="M34 46 Q40 43 46 46" stroke="#3f2d21" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <rect x="44" y="40" width="9" height="4" rx="1" transform="rotate(-15 48 42)" fill="#f5e6cf" stroke="#b59b7c" stroke-width="0.8"/>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL 3D WEDGE RENDERING WITH DYNAMIC RAKING LIGHT
+    // =========================================================================
+    function renderWedgeSVG(wedge, lampAngleDeg, lampElev) {
+      const rad = (lampAngleDeg * Math.PI) / 180;
+      const lx = Math.cos(rad);
+      const ly = Math.sin(rad);
+      const relief = Math.max(0.18, 1 - lampElev * 0.84);
+      const deepShadow = `rgba(42, 20, 6, ${(0.88 * relief).toFixed(2)})`;
+      const midShadow = `rgba(74, 39, 14, ${(0.62 * relief).toFixed(2)})`;
+      const rimLight = `rgba(255, 224, 174, ${(0.66 * relief).toFixed(2)})`;
+
+      if (wedge.type === 'V') {
+        const { x, y, len, w } = wedge;
+        const hw = w / 2, headH = Math.min(len * 0.3, w * 0.85);
+        const leftLit = lx > 0, topLit = ly > 0;
+        return `<g>
+          <polygon points="${x - hw},${y} ${x + hw},${y} ${x},${y + headH}" fill="${topLit ? rimLight : deepShadow}" />
+          <polygon points="${x - hw},${y} ${x},${y + headH} ${x},${y + len}" fill="${leftLit ? midShadow : deepShadow}" />
+          <polygon points="${x + hw},${y} ${x},${y + len} ${x},${y + headH}" fill="${leftLit ? rimLight : midShadow}" />
+          <polyline points="${x - hw},${y} ${x},${y + len} ${x + hw},${y}" fill="none" stroke="rgba(42,20,6,${(0.35 * relief).toFixed(2)})" stroke-width="1.2"/>
+        </g>`;
+      }
+      if (wedge.type === 'H') {
+        const { x, y, len, w } = wedge;
+        const hw = w / 2, headW = Math.min(len * 0.28, w * 0.85);
+        const topLit = ly > 0, leftLit = lx > 0;
+        return `<g>
+          <polygon points="${x},${y - hw} ${x},${y + hw} ${x + headW},${y}" fill="${leftLit ? rimLight : deepShadow}" />
+          <polygon points="${x},${y - hw} ${x + headW},${y} ${x + len},${y}" fill="${topLit ? midShadow : deepShadow}" />
+          <polygon points="${x},${y + hw} ${x + len},${y} ${x + headW},${y}" fill="${topLit ? rimLight : midShadow}" />
+          <polyline points="${x},${y - hw} ${x + len},${y} ${x},${y + hw}" fill="none" stroke="rgba(42,20,6,${(0.35 * relief).toFixed(2)})" stroke-width="1.2"/>
+        </g>`;
+      }
+      if (wedge.type === 'W') {
+        const { x, y, size } = wedge;
+        const h = size * 0.56, topLit = ly > 0;
+        return `<g>
+          <polygon points="${x},${y} ${x + size},${y - h} ${x + size * 0.55},${y}" fill="${topLit ? midShadow : deepShadow}" />
+          <polygon points="${x},${y} ${x + size * 0.55},${y} ${x + size},${y + h}" fill="${topLit ? rimLight : midShadow}" />
+          <polyline points="${x + size},${y - h} ${x},${y} ${x + size},${y + h}" fill="none" stroke="rgba(42,20,6,${(0.45 * relief).toFixed(2)})" stroke-width="1.3"/>
+        </g>`;
+      }
+      if (wedge.type === 'D' || wedge.type === 'U') {
+        const { x, y, len, w } = wedge;
+        const angle = wedge.type === 'D' ? 38 : -38;
+        return `<g transform="translate(${x},${y}) rotate(${angle}) translate(${-x},${-y})">
+          ${renderWedgeSVG({ type: 'H', x, y, len, w }, lampAngleDeg - angle, lampElev)}
+        </g>`;
+      }
+      return '';
+    }
+
+    function renderSignSVG(signId, lampAngle = 215, lampElev = 0.22, sizeClass = 'w-14 h-14') {
+      const sign = SIGNS[signId];
+      if (!sign) return '';
+      return `<svg viewBox="0 0 100 100" class="${sizeClass} shrink-0 overflow-visible" aria-label="${sign.translit}">${sign.wedges.map(w => renderWedgeSVG(w, lampAngle, lampElev)).join('')}</svg>`;
+    }
+
+    // =========================================================================
+    // 5. OPTIONAL GENTLE WEB AUDIO CLAY SFX
+    // =========================================================================
+    let soundEnabled = false;
+    let audioCtx = null;
+    function playClaySound(kind = 'press') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (kind === 'press') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(160, now); osc.frequency.exponentialRampToValueAtTime(65, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (kind === 'unlock') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(440, now); osc.frequency.setValueAtTime(660, now + 0.08);
+          gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (kind === 'error') {
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, now); osc.frequency.linearRampToValueAtTime(135, now + 0.16);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.18);
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 6. GAME STATE (5 MISSIONS + EPILOGUE [5] + SANDBOX [6])
+    // =========================================================================
+    const state = {
+      lang: 'cs',
+      currentMission: 0, // 0..4 = missions, 5 = epilogue, 6 = sandbox
+      completed: [false, false, false, false, false],
+      unlocked: new Set(),
+      karma: 0,
+      lampAngle: 215,
+      lampElev: 0.72,
+      selectedSignId: null,
+      missionState: {
+        m1Order: { line1: '', line2: '', line3: '' },
+        m2Wedges: [],
+        mcActiveIdx: 0,
+        mcSolved: { imgursin: null, arbituram: null, niggananna: null }, // 'honest' | 'scam' | null
+        m4Flipped: false,
+        m4Quiz: { to: '', verdict: '' }
+      },
+      sandboxWedges: [],
+      sandboxTool: 'auto',
+      feedback: null
+    };
+
+    const MISSION_IDS = [0, 1, 2, 3, 4, 6];
+
+    // =========================================================================
+    // 7. FEEDBACK RENDERER (TRANSLATES LIVE ON LANGUAGE SWITCH)
+    // =========================================================================
+    function renderFeedbackHTML() {
+      if (!state.feedback) return '';
+      const t = T();
+      const { type, val, custId, choice } = state.feedback;
+      let content = '';
+      if (type === 'm0_wrong') content = t.m0FbWrong;
+      else if (type === 'm0_honest') content = `${t.m0FbHonest} <button data-next-mission="1" class="ml-2 mt-2 sm:mt-0 inline-block px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">${t.m0NextBtn}</button>`;
+      else if (type === 'm0_scam') content = `${t.m0FbScam} <button data-next-mission="1" class="ml-2 mt-2 sm:mt-0 inline-block px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">${t.m0NextBtn}</button>`;
+      else if (type === 'm1_ok') content = `${t.m1FbOk} <button data-next-mission="2" class="ml-2 mt-2 sm:mt-0 inline-block px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">${t.m1NextBtn}</button>`;
+      else if (type === 'm1_err') content = t.m1FbErr;
+      else if (type === 'm2_12') content = `${t.m2Fb12} <button data-next-mission="3" class="ml-2 mt-2 sm:mt-0 inline-block px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">${t.m2NextBtn}</button>`;
+      else if (type === 'm2_22') content = `${t.m2Fb22} <button data-next-mission="3" class="ml-2 mt-2 sm:mt-0 inline-block px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">${t.m2NextBtn}</button>`;
+      else if (type === 'm2_0') content = t.m2Fb0;
+      else if (type === 'm2_other') content = t.m2FbOther(val);
+      else if (type === 'mc_wrong') content = t.mcWrongReading;
+      else if (type === 'mc_done') {
+        const cOpt = t.customers[custId].opts.find(o => o.id === choice);
+        content = cOpt ? cOpt.fb : '';
+      }
+      else if (type === 'm4_err_verdict') content = t.m4FbErrVerdict;
+      else if (type === 'm4_err_action') content = t.m4FbErrAction;
+      if (!content) return '';
+      return `<div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs leading-relaxed">${content}</div>`;
+    }
+
+    function bindNextMissionButtons() {
+      document.querySelectorAll('[data-next-mission]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentMission = Number(btn.dataset.nextMission);
+          state.selectedSignId = null;
+          state.feedback = null;
+          if (state.currentMission > 0 && state.lampElev > 0.3) state.lampElev = 0.2;
+          renderAll();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. RENDERING HEADER, NOTEBOOK & INSPECTOR
+    // =========================================================================
+    function updateHeader() {
+      const t = T();
+      document.documentElement.lang = state.lang;
+      document.title = `${t.appTitle} — Ur`;
+
+      document.getElementById('app-title').textContent = t.appTitle;
+      document.getElementById('app-subtitle').textContent = t.appSubtitle;
+      document.getElementById('notebook-btn-label').textContent = t.notebookBtn;
+      document.getElementById('notebook-title').textContent = t.notebookTitle;
+      document.getElementById('modal-notebook-title').textContent = t.notebookModalTitle;
+      document.getElementById('close-modal-btn').textContent = t.close;
+      document.getElementById('inspector-title').textContent = t.inspectorTitle;
+      document.getElementById('sound-toggle-btn').textContent = soundEnabled ? t.soundOn : t.soundOff;
+
+      const langBox = document.getElementById('lang-switcher');
+      langBox.innerHTML = LANGS.map(l => {
+        const active = state.lang === l.code;
+        return `<button data-set-lang="${l.code}" title="${l.name}" class="px-2 py-1 rounded-md text-xs font-semibold transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${l.label}</button>`;
+      }).join('');
+      langBox.querySelectorAll('[data-set-lang]').forEach(btn => {
+        btn.addEventListener('click', () => { state.lang = btn.dataset.setLang; renderAll(); });
+      });
+
+      const kIcon = document.getElementById('karma-icon');
+      const kLabel = document.getElementById('karma-label');
+      if (state.karma >= 2) { kIcon.textContent = '🏛️'; kLabel.textContent = t.karmaHonest(state.karma); }
+      else if (state.karma <= -2) { kIcon.textContent = '🪙'; kLabel.textContent = t.karmaScam(state.karma); }
+      else if (state.karma > 0) { kIcon.textContent = '📜'; kLabel.textContent = t.karmaGood(state.karma); }
+      else if (state.karma < 0) { kIcon.textContent = '😏'; kLabel.textContent = t.karmaShady(state.karma); }
+      else { kIcon.textContent = '⚖️'; kLabel.textContent = t.karmaNeutral; }
+
+      document.getElementById('notebook-count').textContent = `${state.unlocked.size}/${SIGN_ORDER.length}`;
+      document.getElementById('notebook-progress-text').textContent = t.notebookProgress(state.unlocked.size, SIGN_ORDER.length);
+
+      const nav = document.getElementById('mission-nav');
+      const pills = [...MISSION_IDS];
+      if (state.completed.every(Boolean)) pills.splice(5, 0, 5);
+      nav.innerHTML = pills.map(id => {
+        const active = state.currentMission === id;
+        const done = id < 5 && state.completed[id];
+        const cls = active
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold'
+          : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]';
+        return `<button data-go-mission="${id}" class="px-3 py-1.5 rounded-lg border whitespace-nowrap transition flex items-center gap-1.5 ${cls}">
+          <span>${done ? '✓ ' : ''}${t.missions[id]}</span>
+        </button>`;
+      }).join('');
+
+      nav.querySelectorAll('[data-go-mission]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.goMission);
+          state.currentMission = target;
+          state.selectedSignId = null;
+          state.feedback = null;
+          if (target > 0 && state.lampElev > 0.35) state.lampElev = 0.2;
+          renderAll();
+        });
+      });
+    }
+
+    function setDialogue(speaker, name, tag, text, sub = '') {
+      document.getElementById('speaker-avatar').innerHTML = getAvatarSVG(speaker);
+      document.getElementById('speaker-name').textContent = name;
+      document.getElementById('mission-tag').textContent = tag;
+      document.getElementById('dialogue-text').textContent = text;
+      document.getElementById('dialogue-sub').textContent = sub;
+    }
+
+    function renderNotebook() {
+      const t = T();
+      const html = SIGN_ORDER.map(id => {
+        const s = SIGNS[id];
+        const st = signText(id);
+        if (!state.unlocked.has(id)) {
+          return `<div class="p-2 rounded-lg border border-dashed border-[var(--border)] flex items-center gap-2 opacity-60">
+            <div class="w-9 h-9 rounded bg-[var(--background)] flex items-center justify-center text-xs font-bold text-[var(--muted-foreground)]">?</div>
+            <div class="min-w-0">
+              <div class="text-xs font-medium truncate">${t.unknownSign}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${st.category}</div>
+            </div>
+          </div>`;
+        }
+        return `<button data-inspect-sign="${id}" class="text-left p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition flex items-center gap-2">
+          <div class="w-10 h-10 rounded flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #c99764, #a36f41); border: 1px solid #7d522d;">
+            ${renderSignSVG(id, 215, 0.16, 'w-8 h-8')}
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${st.short}</div>
+            <div class="text-xs font-mono text-[var(--muted-foreground)] truncate">${s.translit}</div>
+          </div>
+        </button>`;
+      }).join('');
+
+      document.getElementById('notebook-grid').innerHTML = html;
+      document.getElementById('modal-notebook-grid').innerHTML = html;
+
+      document.querySelectorAll('[data-inspect-sign]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSignId = btn.dataset.inspectSign;
+          document.getElementById('notebook-modal').classList.add('hidden');
+          document.getElementById('notebook-modal').classList.remove('flex');
+          renderInspector();
+        });
+      });
+    }
+
+    function renderInspector() {
+      const t = T();
+      const status = document.getElementById('inspector-status');
+      const body = document.getElementById('inspector-body');
+      const id = state.selectedSignId;
+      if (!id || !SIGNS[id]) {
+        status.textContent = t.inspectorIdleStatus;
+        body.innerHTML = `<p>${t.inspectorIdleBody}</p>`;
+        return;
+      }
+
+      const s = SIGNS[id];
+      const st = signText(id);
+      const unlocked = state.unlocked.has(id);
+      status.textContent = unlocked ? t.inspectorUnlocked : t.inspectorLocked;
+
+      if (unlocked) {
+        body.innerHTML = `
+          <div class="flex items-center gap-3 p-2.5 rounded-lg" style="background: linear-gradient(135deg, #c99764, #9f6d40); border: 1.5px solid #7d522d;">
+            ${renderSignSVG(id, state.lampAngle, Math.min(state.lampElev, 0.25), 'w-16 h-16')}
+            <div class="text-xs" style="color: #2b1607;">
+              <div class="font-bold text-sm">${st.meaning}</div>
+              <div class="font-mono font-semibold opacity-90">${t.readingLabel} ${s.translit}</div>
+              <div class="mt-0.5 opacity-80">${t.categoryLabel} ${st.category}</div>
+            </div>
+          </div>
+          <p class="mt-2.5 text-xs text-[var(--foreground)] leading-relaxed">💡 <strong>${t.fromRealUr}</strong> ${st.fact}</p>
+        `;
+      } else {
+        const seed = id.charCodeAt(0) + id.charCodeAt(id.length - 1);
+        const permutations = [[0, 1, 2], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+        const order = permutations[seed % permutations.length];
+        body.innerHTML = `
+          <div class="flex items-center gap-3 p-2.5 rounded-lg" style="background: linear-gradient(135deg, #c99764, #9f6d40); border: 1.5px solid #7d522d;">
+            ${renderSignSVG(id, state.lampAngle, Math.min(state.lampElev, 0.25), 'w-16 h-16')}
+            <div class="text-xs" style="color: #2b1607;">
+              <div class="font-bold text-sm">${t.unknownSign}</div>
+              <div class="font-mono opacity-85">${st.category}</div>
+            </div>
+          </div>
+          <p class="mt-2.5 text-xs text-[var(--foreground)] leading-relaxed">🧭 <strong>${t.hintLabel}</strong> ${st.hint}</p>
+          <div class="mt-3 space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">${t.whatDoesItMean}</div>
+            ${order.map(optIdx => `
+              <button data-guess-sign="${id}" data-guess-idx="${optIdx}" class="w-full text-left px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium transition">
+                ${st.options[optIdx]}
+              </button>
+            `).join('')}
+          </div>
+          <div id="guess-feedback" class="mt-2 text-xs"></div>
+        `;
+
+        body.querySelectorAll('[data-guess-sign]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (Number(btn.dataset.guessIdx) === 0) {
+              state.unlocked.add(id);
+              playClaySound('unlock');
+              renderAll();
+              const tile = document.querySelector(`[data-sign-btn="${id}"]`);
+              if (tile) tile.classList.add('unlocked-pulse');
+            } else {
+              playClaySound('error');
+              document.getElementById('guess-feedback').innerHTML = `<span class="text-[var(--error)] font-medium">${T().wrongGuess}</span>`;
+            }
+          });
+        });
+      }
+    }
+
+    function lampControlsHTML(showFlatWarning = false) {
+      const t = T();
+      const lampTip = state.lampElev > 0.45 ? t.lampFlatTip : t.lampGoodTip;
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-4 flex-1 min-w-[220px]">
+            <label class="flex items-center gap-2 font-medium">
+              <span>${t.lampAngle}</span>
+              <input id="lamp-angle-slider" type="range" min="0" max="360" value="${state.lampAngle}" class="w-24 sm:w-28 accent-[var(--primary)]" />
+            </label>
+            <label class="flex items-center gap-2 font-medium">
+              <span>${t.lampElev}</span>
+              <input id="lamp-elev-slider" type="range" min="10" max="90" value="${Math.round(state.lampElev * 100)}" class="w-24 sm:w-28 accent-[var(--primary)]" />
+            </label>
+          </div>
+          <span class="text-xs ${state.lampElev > 0.45 && showFlatWarning ? 'text-[var(--warning)] font-semibold' : 'text-[var(--muted-foreground)]'}">${lampTip}</span>
+        </div>
+      `;
+    }
+
+    function bindLampControls() {
+      const angleEl = document.getElementById('lamp-angle-slider');
+      const elevEl = document.getElementById('lamp-elev-slider');
+      if (angleEl) angleEl.addEventListener('input', e => { state.lampAngle = Number(e.target.value); updateClayLightingLive(); });
+      if (elevEl) elevEl.addEventListener('input', e => { state.lampElev = Number(e.target.value) / 100; updateClayLightingLive(); });
+    }
+
+    function getLampCSSVars() {
+      const rad = (state.lampAngle * Math.PI) / 180;
+      return `--lamp-x:${Math.round(50 + Math.cos(rad) * 38)}%; --lamp-y:${Math.round(50 + Math.sin(rad) * 38)}%;`;
+    }
+
+    function updateClayLightingLive() {
+      document.querySelectorAll('.clay-surface').forEach(el => {
+        const rad = (state.lampAngle * Math.PI) / 180;
+        el.style.setProperty('--lamp-x', `${Math.round(50 + Math.cos(rad) * 38)}%`);
+        el.style.setProperty('--lamp-y', `${Math.round(50 + Math.sin(rad) * 38)}%`);
+      });
+      document.querySelectorAll('[data-live-sign]').forEach(el => {
+        el.innerHTML = renderSignSVG(el.dataset.liveSign, state.lampAngle, state.lampElev, el.dataset.liveSize || 'w-14 h-14');
+      });
+      if (state.currentMission === 2 || state.currentMission === 6) drawClayCanvas();
+    }
+
+    function signButtonHTML(signId, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
+      const unlocked = state.unlocked.has(signId);
+      const selected = state.selectedSignId === signId;
+      const caption = unlocked ? signText(signId).short : '?';
+      return `
+        <button data-sign-btn="${signId}" class="sign-tile rounded-xl px-2 py-1.5 flex flex-col items-center justify-center ${selected ? 'selected' : ''}">
+          <div data-live-sign="${signId}" data-live-size="${sizeClass}">
+            ${renderSignSVG(signId, state.lampAngle, state.lampElev, sizeClass)}
+          </div>
+          <span class="mt-0.5 text-xs font-mono font-bold px-1.5 py-0.5 rounded" style="background: rgba(45, 22, 6, ${unlocked ? '0.68' : '0.32'}); color: #fce9c8;">
+            ${caption}
+          </span>
+        </button>
+      `;
+    }
+
+    function bindSignButtons() {
+      document.querySelectorAll('[data-sign-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSignId = btn.dataset.signBtn;
+          playClaySound('press');
+          renderAll();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. MISSION SCREENS
+    // =========================================================================
+    function renderStage() {
+      const t = T();
+      const container = document.getElementById('stage-container');
+
+      // MISSION 0: RECEIPT COUNTING
+      if (state.currentMission === 0) {
+        setDialogue('eanasir', t.m0Speaker, t.m0Tag, t.m0Text, t.m0Sub);
+        const allM0Unlocked = ['U', 'DIS', 'MANA', 'URUDU'].every(k => state.unlocked.has(k));
+
+        container.innerHTML = `
+          ${lampControlsHTML(true)}
+          <div class="clay-surface clay-grain p-4 sm:p-6 space-y-4" style="${getLampCSSVars()}">
+            <div class="flex items-center justify-between text-xs font-mono" style="color: rgba(45,22,6,0.75);">
+              <span>${t.m0HeaderL}</span><span>${t.m0HeaderR}</span>
+            </div>
+            <div class="border-t border-b py-3 flex flex-wrap items-center justify-center gap-2 sm:gap-3" style="border-color: rgba(65,34,12,0.35);">
+              ${signButtonHTML('U')}${signButtonHTML('DIS')}${signButtonHTML('DIS')}${signButtonHTML('DIS')}
+            </div>
+            <div class="border-b pb-3 flex flex-wrap items-center justify-center gap-4 sm:gap-6" style="border-color: rgba(65,34,12,0.35);">
+              ${signButtonHTML('MANA')}${signButtonHTML('URUDU')}
+            </div>
+            <div class="text-center text-xs font-medium" style="color: #361c0a;">${allM0Unlocked ? t.m0AllUnlocked : t.m0NeedUnlock}</div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">${t.m0VerdictTitle}</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">${t.m0Claim}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button data-m0-choice="13-honest" class="px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold text-left transition">
+                ${t.m0OptHonest}<span class="block text-[var(--muted-foreground)] font-normal mt-0.5">${t.m0OptHonestSub}</span>
+              </button>
+              <button data-m0-choice="23-scam" class="px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold text-left transition">
+                ${t.m0OptScam}<span class="block text-[var(--muted-foreground)] font-normal mt-0.5">${t.m0OptScamSub}</span>
+              </button>
+              <button data-m0-choice="wrong" class="px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold text-left transition">
+                ${t.m0OptWrong}<span class="block text-[var(--muted-foreground)] font-normal mt-0.5">${t.m0OptWrongSub}</span>
+              </button>
+            </div>
+            ${renderFeedbackHTML()}
+          </div>
+        `;
+        bindLampControls(); bindSignButtons(); bindNextMissionButtons();
+        container.querySelectorAll('[data-m0-choice]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = btn.dataset.m0Choice;
+            if (c === 'wrong') { playClaySound('error'); state.feedback = { type: 'm0_wrong' }; renderAll(); return; }
+            ['U', 'DIS', 'MANA', 'URUDU'].forEach(k => state.unlocked.add(k));
+            if (!state.completed[0]) { state.completed[0] = true; state.karma += (c === '13-honest' ? 1 : -1); }
+            playClaySound('unlock'); state.feedback = { type: c === '13-honest' ? 'm0_honest' : 'm0_scam' }; renderAll();
+          });
+        });
+        return;
+      }
+
+      // MISSION 1: LETTER HEADER
+      if (state.currentMission === 1) {
+        setDialogue('gimil', t.m1Speaker, t.m1Tag, t.m1Text, t.m1Sub);
+        const m1 = state.missionState.m1Order;
+        container.innerHTML = `
+          ${lampControlsHTML(false)}
+          <div class="clay-surface clay-grain p-4 sm:p-6 space-y-3" style="${getLampCSSVars()}">
+            <div class="flex items-center justify-between text-xs font-mono" style="color: rgba(45,22,6,0.75);">
+              <span>${t.m1HeaderL}</span><span>${t.m1HeaderR}</span>
+            </div>
+            <div class="border-t py-2.5 flex flex-wrap items-center gap-3" style="border-color: rgba(65,34,12,0.35);">
+              <span class="text-xs font-mono w-16" style="color: rgba(45,22,6,0.7);">${t.lineLbl(1)}</span>
+              ${signButtonHTML('ANA')}${signButtonHTML('EANASIR')}
+            </div>
+            <div class="border-t py-2.5 flex flex-wrap items-center gap-3" style="border-color: rgba(65,34,12,0.35);">
+              <span class="text-xs font-mono w-16" style="color: rgba(45,22,6,0.7);">${t.lineLbl(2)}</span>
+              ${signButtonHTML('QIBIMA')}
+            </div>
+            <div class="border-t border-b py-2.5 flex flex-wrap items-center gap-3" style="border-color: rgba(65,34,12,0.35);">
+              <span class="text-xs font-mono w-16" style="color: rgba(45,22,6,0.7);">${t.lineLbl(3)}</span>
+              ${signButtonHTML('UMMA')}${signButtonHTML('NANNI')}
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold">${t.m1QuizTitle}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <label class="space-y-1"><span class="font-semibold block">${t.m1Q1}</span>
+                <select id="m1-to" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                  <option value="">${t.choosePh}</option>
+                  <option value="eanasir" ${m1.line1 === 'eanasir' ? 'selected' : ''}>${t.m1A1Ea}</option>
+                  <option value="nanni" ${m1.line1 === 'nanni' ? 'selected' : ''}>${t.m1A1Na}</option>
+                  <option value="king" ${m1.line1 === 'king' ? 'selected' : ''}>${t.m1A1Kg}</option>
+                </select>
+              </label>
+              <label class="space-y-1"><span class="font-semibold block">${t.m1Q2}</span>
+                <select id="m1-cmd" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                  <option value="">${t.choosePh}</option>
+                  <option value="speak" ${m1.line2 === 'speak' ? 'selected' : ''}>${t.m1A2Speak}</option>
+                  <option value="pay" ${m1.line2 === 'pay' ? 'selected' : ''}>${t.m1A2Pay}</option>
+                  <option value="burn" ${m1.line2 === 'burn' ? 'selected' : ''}>${t.m1A2Burn}</option>
+                </select>
+              </label>
+              <label class="space-y-1"><span class="font-semibold block">${t.m1Q3}</span>
+                <select id="m1-from" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                  <option value="">${t.choosePh}</option>
+                  <option value="nanni" ${m1.line3 === 'nanni' ? 'selected' : ''}>${t.m1A3Na}</option>
+                  <option value="eanasir" ${m1.line3 === 'eanasir' ? 'selected' : ''}>${t.m1A3Ea}</option>
+                  <option value="gimil" ${m1.line3 === 'gimil' ? 'selected' : ''}>${t.m1A3Gi}</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="m1-check-btn" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">${t.m1CheckBtn}</button>
+              <span class="text-xs text-[var(--muted-foreground)]">${t.m1Tip}</span>
+            </div>
+            ${renderFeedbackHTML()}
+          </div>
+        `;
+        bindLampControls(); bindSignButtons(); bindNextMissionButtons();
+        document.getElementById('m1-to').addEventListener('change', e => state.missionState.m1Order.line1 = e.target.value);
+        document.getElementById('m1-cmd').addEventListener('change', e => state.missionState.m1Order.line2 = e.target.value);
+        document.getElementById('m1-from').addEventListener('change', e => state.missionState.m1Order.line3 = e.target.value);
+        document.getElementById('m1-check-btn').addEventListener('click', () => {
+          const { line1, line2, line3 } = state.missionState.m1Order;
+          if (line1 === 'eanasir' && line2 === 'speak' && line3 === 'nanni') {
+            ['ANA', 'EANASIR', 'QIBIMA', 'UMMA', 'NANNI'].forEach(k => state.unlocked.add(k));
+            if (!state.completed[1]) state.completed[1] = true;
+            playClaySound('unlock'); state.feedback = { type: 'm1_ok' };
+          } else { playClaySound('error'); state.feedback = { type: 'm1_err' }; }
+          renderAll();
+        });
+        return;
+      }
+
+      // MISSION 2: STYLUS CLAY WRITING
+      if (state.currentMission === 2) {
+        setDialogue('eanasir', t.m2Speaker, t.m2Tag, t.m2Text, t.m2Sub);
+        const counts = countWedges(state.missionState.m2Wedges);
+        const total = counts.W * 10 + counts.V;
+        container.innerHTML = `
+          ${lampControlsHTML(false)}
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="font-bold text-sm">${t.m2PadTitle}</div>
+              <div class="font-mono px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">${t.m2Readout(total, counts.W, counts.V)}</div>
+            </div>
+            <div class="relative">
+              <canvas id="clay-pad" width="680" height="270" class="clay-canvas w-full block border-2" style="border-color: #7d522d;"></canvas>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[var(--muted-foreground)]">${t.quickStamp}</span>
+                  <button data-stamp="W" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-medium">${t.stampW}</button>
+                  <button data-stamp="V" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-medium">${t.stampV}</button>
+                  <button id="undo-wedge-btn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">${t.undo}</button>
+                  <button id="clear-clay-btn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">${t.clearClay}</button>
+                </div>
+                <button id="submit-clay-btn" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition">${t.submitClay(total)}</button>
+              </div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">${t.m2GestureTip}</div>
+            ${renderFeedbackHTML()}
+          </div>
+        `;
+        bindLampControls(); setupClayCanvas('m2'); bindNextMissionButtons();
+        document.getElementById('submit-clay-btn').addEventListener('click', () => {
+          const c = countWedges(state.missionState.m2Wedges);
+          const val = c.W * 10 + c.V;
+          if (val === 12) { if (!state.completed[2]) { state.completed[2] = true; state.karma += 1; } playClaySound('unlock'); state.feedback = { type: 'm2_12' }; }
+          else if (val === 22) { if (!state.completed[2]) { state.completed[2] = true; state.karma -= 1; } playClaySound('unlock'); state.feedback = { type: 'm2_22' }; }
+          else if (val === 0) { playClaySound('error'); state.feedback = { type: 'm2_0' }; }
+          else { playClaySound('error'); state.feedback = { type: 'm2_other', val }; }
+          renderAll();
+        });
+        return;
+      }
+
+      // MISSION 3 (NEW!): ANGRY CUSTOMERS RUSH (IMGUR-SIN, ARBITURAM, NIGGA-NANNA)
+      if (state.currentMission === 3) {
+        const activeIdx = state.missionState.mcActiveIdx;
+        const custDef = CUSTOMERS_DEF[activeIdx];
+        const custTxt = t.customers[custDef.id];
+        const solvedMap = state.missionState.mcSolved;
+        const solvedCount = Object.values(solvedMap).filter(Boolean).length;
+        const allCustomersDone = solvedCount === CUSTOMERS_DEF.length;
+
+        setDialogue(custDef.avatar, custTxt.speaker, t.mcTag, custTxt.text, custTxt.sub);
+
+        container.innerHTML = `
+          <!-- Customer Queue Selector -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold">${t.mcQueueTitle}</span>
+              <span class="font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${t.mcProgress(solvedCount)}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${CUSTOMERS_DEF.map((c, idx) => {
+                const ct = t.customers[c.id];
+                const isActive = idx === activeIdx;
+                const doneStatus = solvedMap[c.id];
+                const cls = isActive
+                  ? 'border-[var(--primary)] bg-[var(--secondary)] font-bold'
+                  : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]';
+                return `<button data-pick-cust="${idx}" class="p-2 rounded-lg border text-xs flex items-center gap-2 text-left transition ${cls}">
+                  <div class="w-8 h-8 rounded-md overflow-hidden shrink-0 border border-[var(--border)]">${getAvatarSVG(c.avatar)}</div>
+                  <div class="min-w-0">
+                    <div class="truncate">${ct.tab}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${doneStatus ? (doneStatus === 'honest' ? '✅ ⚖️' : '✅ 🪙') : '😠 !'}</div>
+                  </div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${lampControlsHTML(false)}
+
+          <!-- Active Customer's Clay Tablet -->
+          <div class="clay-surface clay-grain p-4 sm:p-6 space-y-3" style="${getLampCSSVars()}">
+            <div class="flex items-center justify-between text-xs font-mono" style="color: rgba(45,22,6,0.78);">
+              <span>${custTxt.tabletHeader}</span>
+              <span>${t.m0HeaderR}</span>
+            </div>
+            ${custDef.rows.map(row => `
+              <div class="border-t border-b py-3 flex flex-wrap items-center justify-center gap-3 sm:gap-5" style="border-color: rgba(65,34,12,0.35);">
+                ${row.map(sid => signButtonHTML(sid)).join('')}
+              </div>
+            `).join('')}
+            <div class="text-center text-xs font-medium" style="color: #361c0a;">💡 ${custTxt.tabletNote}</div>
+          </div>
+
+          <!-- Desk Stamp Decision -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold">${t.mcChooseStamp}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${custTxt.opts.map(opt => {
+                const chosen = solvedMap[custDef.id] === opt.id;
+                return `<button data-cust-choice="${opt.id}" class="px-3 py-2.5 rounded-lg border text-xs font-semibold text-left transition ${chosen ? 'border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'}">
+                  ${opt.label}
+                  <span class="block text-[var(--muted-foreground)] font-normal mt-0.5">${opt.sub}</span>
+                </button>`;
+              }).join('')}
+            </div>
+
+            ${renderFeedbackHTML()}
+
+            ${allCustomersDone ? `
+              <div class="p-3.5 rounded-lg border border-[var(--primary)] bg-[var(--secondary)] text-xs leading-relaxed flex flex-wrap items-center justify-between gap-2">
+                <span>${t.mcAllDoneBanner}</span>
+                <button data-next-mission="4" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition shrink-0">
+                  ${t.mcNextBtn}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        bindLampControls();
+        bindSignButtons();
+        bindNextMissionButtons();
+
+        container.querySelectorAll('[data-pick-cust]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.missionState.mcActiveIdx = Number(btn.dataset.pickCust);
+            state.selectedSignId = null;
+            const cid = CUSTOMERS_DEF[state.missionState.mcActiveIdx].id;
+            state.feedback = state.missionState.mcSolved[cid] ? { type: 'mc_done', custId: cid, choice: state.missionState.mcSolved[cid] } : null;
+            playClaySound('press');
+            renderAll();
+          });
+        });
+
+        container.querySelectorAll('[data-cust-choice]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ch = btn.dataset.custChoice;
+            if (ch === 'wrong') {
+              playClaySound('error');
+              state.feedback = { type: 'mc_wrong' };
+              renderAll();
+              return;
+            }
+            custDef.unlockOnSolve.forEach(k => state.unlocked.add(k));
+            if (!state.missionState.mcSolved[custDef.id]) {
+              state.missionState.mcSolved[custDef.id] = ch;
+              state.karma += (ch === 'honest' ? 1 : -1);
+            }
+            if (Object.values(state.missionState.mcSolved).every(Boolean)) {
+              state.completed[3] = true;
+            }
+            playClaySound('unlock');
+            state.feedback = { type: 'mc_done', custId: custDef.id, choice: ch };
+            renderAll();
+          });
+        });
+        return;
+      }
+
+      // MISSION 4 (FINALE): NANNI'S COMPLAINT TABLET (BM 131236)
+      if (state.currentMission === 4) {
+        setDialogue('nanni', t.m4Speaker, t.m4Tag, t.m4Text, t.m4Sub);
+        const flipped = state.missionState.m4Flipped;
+        const quiz = state.missionState.m4Quiz;
+
+        container.innerHTML = `
+          ${lampControlsHTML(false)}
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">
+              ${t.m4Viewing} <strong>${flipped ? t.m4BackLbl : t.m4FrontLbl}</strong>
+            </span>
+            <button id="flip-tablet-btn" class="px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold transition flex items-center gap-1.5">
+              ${flipped ? t.m4FlipToFront : t.m4FlipToBack}
+            </button>
+          </div>
+
+          <div class="flip-scene">
+            <div class="flip-card ${flipped ? 'is-flipped' : ''}">
+              <div class="flip-face flip-front clay-surface clay-grain p-4 sm:p-6 space-y-3" style="${getLampCSSVars()}">
+                <div class="flex items-center justify-between text-xs font-mono" style="color: rgba(45,22,6,0.78);">
+                  <span>${t.m4FrontTagL}</span><span>${t.m4FrontTagR}</span>
+                </div>
+                <div class="border-t py-2.5 flex flex-wrap items-center justify-center gap-3" style="border-color: rgba(65,34,12,0.35);">
+                  ${signButtonHTML('ANA')}${signButtonHTML('EANASIR')}
+                </div>
+                <div class="border-t py-2.5 flex flex-wrap items-center justify-center gap-3" style="border-color: rgba(65,34,12,0.35);">
+                  ${signButtonHTML('QIBIMA')}
+                </div>
+                <div class="border-t border-b py-2.5 flex flex-wrap items-center justify-center gap-3" style="border-color: rgba(65,34,12,0.35);">
+                  ${signButtonHTML('UMMA')}${signButtonHTML('NANNI')}
+                </div>
+                <div class="text-center text-xs font-medium" style="color: #361c0a;">${t.m4FrontHint}</div>
+              </div>
+
+              <div class="flip-face flip-back clay-surface clay-grain p-4 sm:p-6 flex flex-col justify-between space-y-3" style="${getLampCSSVars()}">
+                <div class="flex items-center justify-between text-xs font-mono" style="color: rgba(45,22,6,0.78);">
+                  <span>${t.m4BackTagL}</span><span>${t.m4BackTagR}</span>
+                </div>
+                <div class="border-t border-b py-5 flex flex-wrap items-center justify-center gap-4 sm:gap-6" style="border-color: rgba(65,34,12,0.35);">
+                  ${signButtonHTML('URUDU')}${signButtonHTML('NU')}${signButtonHTML('DUG')}
+                </div>
+                <div class="text-center text-xs leading-relaxed px-2" style="color: #361c0a;">
+                  <em>${t.m4BackQuote}</em>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-bold">${t.m4QuizTitle}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <label class="space-y-1"><span class="font-semibold block">${t.m4Q1}</span>
+                <select id="m4-verdict" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                  <option value="">${t.m4Q1Ph}</option>
+                  <option value="bad-copper" ${quiz.verdict === 'bad-copper' ? 'selected' : ''}>${t.m4Q1Bad}</option>
+                  <option value="good-copper" ${quiz.verdict === 'good-copper' ? 'selected' : ''}>${t.m4Q1Good}</option>
+                  <option value="no-silver" ${quiz.verdict === 'no-silver' ? 'selected' : ''}>${t.m4Q1Silver}</option>
+                </select>
+              </label>
+              <label class="space-y-1"><span class="font-semibold block">${t.m4Q2}</span>
+                <select id="m4-action" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                  <option value="">${t.m4Q2Ph}</option>
+                  <option value="complaint-room" ${quiz.to === 'complaint-room' ? 'selected' : ''}>${t.m4Q2Room}</option>
+                  <option value="refund" ${quiz.to === 'refund' ? 'selected' : ''}>${t.m4Q2Refund}</option>
+                </select>
+              </label>
+            </div>
+            <button id="m4-finish-btn" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">${t.m4FinishBtn}</button>
+            ${renderFeedbackHTML()}
+          </div>
+        `;
+
+        bindLampControls(); bindSignButtons();
+        document.getElementById('flip-tablet-btn').addEventListener('click', () => {
+          state.missionState.m4Flipped = !state.missionState.m4Flipped; playClaySound('press'); renderAll();
+        });
+        document.getElementById('m4-verdict').addEventListener('change', e => state.missionState.m4Quiz.verdict = e.target.value);
+        document.getElementById('m4-action').addEventListener('change', e => state.missionState.m4Quiz.to = e.target.value);
+        document.getElementById('m4-finish-btn').addEventListener('click', () => {
+          const { verdict, to } = state.missionState.m4Quiz;
+          if (verdict !== 'bad-copper') { playClaySound('error'); state.feedback = { type: 'm4_err_verdict' }; renderAll(); return; }
+          if (!to) { playClaySound('error'); state.feedback = { type: 'm4_err_action' }; renderAll(); return; }
+          ['NU', 'DUG', 'URUDU', 'ANA', 'EANASIR', 'QIBIMA', 'UMMA', 'NANNI'].forEach(k => state.unlocked.add(k));
+          if (!state.completed[4]) { state.completed[4] = true; state.karma += (to === 'refund' ? 2 : -1); }
+          playClaySound('unlock'); state.currentMission = 5; state.feedback = null; renderAll();
+        });
+        return;
+      }
+
+      // EPILOGUE / DIPLOMA (index 5)
+      if (state.currentMission === 5) {
+        const title = state.karma >= 2 ? t.epiTitleHonest : state.karma <= -2 ? t.epiTitleScam : t.epiTitleMid;
+        setDialogue(state.karma >= 1 ? 'nanni' : 'eanasir', title, t.epiTag, state.karma >= 1 ? t.epiTextGood : t.epiTextBad, t.epiSub(state.unlocked.size, SIGN_ORDER.length));
+        container.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+              <div>
+                <h2 class="text-base font-bold">${t.epiCardTitle}</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">${t.epiCardSub}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">${title}</span>
+            </div>
+            <div class="space-y-2.5 text-sm leading-relaxed">
+              <p>${t.epiP1}</p>
+              <p class="text-xs text-[var(--muted-foreground)]">${t.epiP2}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button id="go-sandbox-btn" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">${t.epiGoSandbox}</button>
+              <button id="replay-btn" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold transition">${t.epiReplay}</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('go-sandbox-btn').addEventListener('click', () => { state.currentMission = 6; renderAll(); });
+        document.getElementById('replay-btn').addEventListener('click', () => { state.currentMission = 0; state.feedback = null; state.selectedSignId = null; renderAll(); });
+        return;
+      }
+
+      // SANDBOX (index 6)
+      if (state.currentMission === 6) {
+        setDialogue('eanasir', t.sbSpeaker, t.sbTag, t.sbText, t.sbSub);
+        const counts = countWedges(state.sandboxWedges);
+        const numVal = counts.W * 10 + counts.V;
+        container.innerHTML = `
+          ${lampControlsHTML(false)}
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold">${t.sbModeLbl}</span>
+                ${['auto', 'V', 'H', 'W', 'D'].map(mode => `
+                  <button data-sb-tool="${mode}" class="px-2.5 py-1 rounded-lg border text-xs transition ${state.sandboxTool === mode ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'}">${t.sbTools[mode]}</button>
+                `).join('')}
+              </div>
+              <span class="font-mono text-[var(--muted-foreground)]">${t.sbCount(state.sandboxWedges.length, numVal)}</span>
+            </div>
+            <canvas id="clay-pad" width="680" height="310" class="clay-canvas w-full block border-2" style="border-color: #7d522d;"></canvas>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="undo-wedge-btn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">${t.undo}</button>
+                <button id="clear-clay-btn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">${t.clearClay}</button>
+              </div>
+              <span class="text-[var(--muted-foreground)]">${t.sbTip}</span>
+            </div>
+          </div>
+        `;
+        bindLampControls(); setupClayCanvas('sandbox');
+        container.querySelectorAll('[data-sb-tool]').forEach(btn => {
+          btn.addEventListener('click', () => { state.sandboxTool = btn.dataset.sbTool; renderStage(); });
+        });
+      }
+    }
+
+    // =========================================================================
+    // 10. INTERACTIVE CANVAS CLAY STYLUS ENGINE
+    // =========================================================================
+    function countWedges(list) {
+      const c = { V: 0, H: 0, W: 0, D: 0 };
+      list.forEach(w => { if (c[w.type] !== undefined) c[w.type]++; });
+      return c;
+    }
+
+    function getActiveWedgeList() {
+      return state.currentMission === 2 ? state.missionState.m2Wedges : state.sandboxWedges;
+    }
+
+    function drawClayCanvas() {
+      const canvas = document.getElementById('clay-pad');
+      if (!canvas) return;
+      const t = T();
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const rad = (state.lampAngle * Math.PI) / 180;
+      const lx = Math.cos(rad), ly = Math.sin(rad);
+      const relief = Math.max(0.22, 1 - state.lampElev * 0.8);
+
+      const bg = ctx.createRadialGradient(W * (0.5 + lx * 0.4), H * (0.5 + ly * 0.4), 20, W * 0.5, H * 0.5, W * 0.72);
+      bg.addColorStop(0, '#d8aa78'); bg.addColorStop(0.55, '#b88454'); bg.addColorStop(1, '#8c5c33');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(65, 34, 12, 0.22)'; ctx.lineWidth = 1.5;
+      for (let y = 78; y < H - 30; y += 92) { ctx.beginPath(); ctx.moveTo(22, y); ctx.lineTo(W - 22, y); ctx.stroke(); }
+
+      ctx.fillStyle = 'rgba(58, 30, 10, 0.08)';
+      for (let i = 0; i < 60; i++) ctx.fillRect((i * 97) % W, (i * 53) % H, 2, 2);
+
+      const deep = `rgba(42, 20, 6, ${(0.88 * relief).toFixed(2)})`;
+      const mid = `rgba(74, 39, 14, ${(0.62 * relief).toFixed(2)})`;
+      const lit = `rgba(255, 226, 178, ${(0.65 * relief).toFixed(2)})`;
+
+      const list = getActiveWedgeList();
+      if (list.length === 0) {
+        ctx.fillStyle = 'rgba(58, 30, 10, 0.45)'; ctx.font = '600 15px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(state.currentMission === 2 ? t.m2CanvasPh : t.sbCanvasPh, W / 2, H / 2 + 5);
+      }
+
+      list.forEach(w => {
+        ctx.save();
+        if (w.type === 'V') {
+          const hw = 13, len = w.len || 78, hh = 18, leftLit = lx > 0, topLit = ly > 0;
+          ctx.beginPath(); ctx.moveTo(w.x - hw, w.y); ctx.lineTo(w.x + hw, w.y); ctx.lineTo(w.x, w.y + hh); ctx.closePath(); ctx.fillStyle = topLit ? lit : deep; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(w.x - hw, w.y); ctx.lineTo(w.x, w.y + hh); ctx.lineTo(w.x, w.y + len); ctx.closePath(); ctx.fillStyle = leftLit ? mid : deep; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(w.x + hw, w.y); ctx.lineTo(w.x, w.y + len); ctx.lineTo(w.x, w.y + hh); ctx.closePath(); ctx.fillStyle = leftLit ? lit : mid; ctx.fill();
+        } else if (w.type === 'H') {
+          const hw = 12, len = w.len || 82, hh = 18, topLit = ly > 0, leftLit = lx > 0;
+          ctx.beginPath(); ctx.moveTo(w.x, w.y - hw); ctx.lineTo(w.x, w.y + hw); ctx.lineTo(w.x + hh, w.y); ctx.closePath(); ctx.fillStyle = leftLit ? lit : deep; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(w.x, w.y - hw); ctx.lineTo(w.x + hh, w.y); ctx.lineTo(w.x + len, w.y); ctx.closePath(); ctx.fillStyle = topLit ? mid : deep; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(w.x, w.y + hw); ctx.lineTo(w.x + len, w.y); ctx.lineTo(w.x + hh, w.y); ctx.closePath(); ctx.fillStyle = topLit ? lit : mid; ctx.fill();
+        } else if (w.type === 'W') {
+          const sz = 40, h = sz * 0.58, topLit = ly > 0;
+          ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(w.x + sz, w.y - h); ctx.lineTo(w.x + sz * 0.56, w.y); ctx.closePath(); ctx.fillStyle = topLit ? mid : deep; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(w.x + sz * 0.56, w.y); ctx.lineTo(w.x + sz, w.y + h); ctx.closePath(); ctx.fillStyle = topLit ? lit : mid; ctx.fill();
+        } else if (w.type === 'D') {
+          ctx.translate(w.x, w.y); ctx.rotate(Math.PI / 5);
+          const hw = 11, len = w.len || 76, hh = 16;
+          ctx.beginPath(); ctx.moveTo(0, -hw); ctx.lineTo(0, hw); ctx.lineTo(hh, 0); ctx.closePath(); ctx.fillStyle = deep; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, -hw); ctx.lineTo(hh, 0); ctx.lineTo(len, 0); ctx.closePath(); ctx.fillStyle = mid; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, hw); ctx.lineTo(len, 0); ctx.lineTo(hh, 0); ctx.closePath(); ctx.fillStyle = lit; ctx.fill();
+        }
+        ctx.restore();
+      });
+    }
+
+    function setupClayCanvas(mode) {
+      const canvas = document.getElementById('clay-pad');
+      if (!canvas) return;
+      drawClayCanvas();
+
+      let dragStart = null;
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return { x: (e.clientX - rect.left) * (canvas.width / rect.width), y: (e.clientY - rect.top) * (canvas.height / rect.height) };
+      };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        dragStart = getPos(e);
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!dragStart) return;
+        e.preventDefault();
+        const end = getPos(e);
+        const dx = end.x - dragStart.x, dy = end.y - dragStart.y, dist = Math.hypot(dx, dy);
+        const list = getActiveWedgeList();
+        let type = 'W';
+        if (mode === 'sandbox' && state.sandboxTool !== 'auto') type = state.sandboxTool;
+        else if (dist < 18) type = 'W';
+        else if (mode === 'm2') type = 'V';
+        else {
+          const absX = Math.abs(dx), absY = Math.abs(dy);
+          type = absY > absX * 1.45 ? 'V' : absX > absY * 1.45 ? 'H' : 'D';
+        }
+        list.push({ type, x: dragStart.x, y: dragStart.y, len: Math.max(58, Math.min(110, dist || 76)) });
+        dragStart = null; playClaySound('press'); renderAll();
+      });
+
+      document.querySelectorAll('[data-stamp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.stamp;
+          const list = getActiveWedgeList();
+          const idx = list.length;
+          list.push({ type, x: 95 + (idx % 8) * 68, y: type === 'W' ? 128 : 92, len: 80 });
+          playClaySound('press'); renderAll();
+        });
+      });
+
+      const undoBtn = document.getElementById('undo-wedge-btn');
+      if (undoBtn) undoBtn.addEventListener('click', () => { getActiveWedgeList().pop(); renderAll(); });
+      const clearBtn = document.getElementById('clear-clay-btn');
+      if (clearBtn) clearBtn.addEventListener('click', () => { getActiveWedgeList().length = 0; state.feedback = null; renderAll(); });
+    }
+
+    // =========================================================================
+    // 11. MASTER RENDER & GLOBAL EVENTS
+    // =========================================================================
+    function renderAll() {
+      updateHeader();
+      renderStage();
+      renderInspector();
+      renderNotebook();
+    }
+
+    document.getElementById('toggle-notebook-btn').addEventListener('click', () => {
+      const m = document.getElementById('notebook-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    });
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      const m = document.getElementById('notebook-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+    });
+    document.getElementById('notebook-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'notebook-modal') { e.currentTarget.classList.add('hidden'); e.currentTarget.classList.remove('flex'); }
+    });
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      soundEnabled = !soundEnabled; updateHeader(); if (soundEnabled) playClaySound('press');
+    });
+    window.addEventListener('themechange', () => {
+      if (state.currentMission === 2 || state.currentMission === 6) drawClayCanvas();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
