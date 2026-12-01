@@ -14,11 +14,12 @@ An interactive, humorous tablet & desktop game teaching the fundamentals of Old 
   3. **Psaní rákosem do vlhké hlíny** — dotyková/myší gesta pro vtlačování klínů.
   4. **Přepážka naštvaných zákazníků** — skuteční historičtí zákazníci z Ea-nāṣirova domu v Uru: **Imgur-Sin** (*UET 5 5*), **Arbituram** (*UET 5 7*) a **Nigga-Nanna** (*UET 5 6*), plus znaky `DINGIR`, `KÙ.BABBAR`, `SUM` a `DILMUN.KI`.
   5. **Finále: Slavná stížnost od Nanniho (BM 131236)** — otáčení 3D tabulky na rub (`URUDU NU DÙG`) a volba jejího osudu.
-- **Písařův zápisník**: 15 autentických klínových znaků s procedurálně kreslenými SVG klíny (funguje bez speciálních fontů na každém zařízení) a reálnými poznámkami z asyriologie.
+- **Přepínač stylu klínového písma (`🏺 Ur (OB)` | `📜 Unicode`)**: Autentická starobabylonská kurzíva podle *Altbabylonische Zeichenliste* ([OB-Freie](https://github.com/crzfub/OB-Freie), FU Berlin, SIL OFL 1.1) vs. standardní Unicode klínové písmo ([Noto Sans Cuneiform](https://github.com/notofonts/cuneiform), Google, SIL OFL 1.1) — obojí jako vektorové SVG (funguje bez speciálních fontů na každém zařízení).
+- **Písařův zápisník**: 15 autentických klínových znaků s rozpisem víceslabičných slov na jednotlivé znaky a reálnými poznámkami z asyriologie (podle BM 131236 / CDLI P414985).
 
 ## Spuštění / How to Run
 
 Hra je kompletně v jediném souboru [`index.html`](index.html) bez nutnosti build kroku:
 
+- **Online (GitHub Pages)**: https://karelberka.github.io/Ea-Nasir-Tablet-game/
 - **Lokálně**: Otevři `index.html` v libovolném moderním prohlížeči (desktop, iPad, mobil).
-- **GitHub Pages**: V nastavení repozitáře (*Settings → Pages → Build and deployment*) vyber větev `main` a složku `/ (root)`. Hra pak poběží přímo na `https://karelberka.github.io/Ea-Nasir-Tablet-game/`.
