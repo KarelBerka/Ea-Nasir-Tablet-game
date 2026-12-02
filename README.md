@@ -23,3 +23,18 @@ Hra je kompletně v jediném souboru [`index.html`](index.html) bez nutnosti bui
 
 - **Online (GitHub Pages)**: https://karelberka.github.io/Ea-Nasir-Tablet-game/
 - **Lokálně**: Otevři `index.html` v libovolném moderním prohlížeči (desktop, iPad, mobil).
+
+## Autor a související projekty
+
+- **Autor:** [Karel Berka](https://karelberka.github.io/)
+- **Další výukové hry:** [🧬 Protein Fold'n'Go](https://karelberka.github.io/protein-foldngo/) · [🧬 BioDobble](https://karelberka.github.io/bio-dobble/)
+
+## Poděkování / Acknowledgement
+
+- Děkujeme **prof. Janě Mynářové** za nápad a inspiraci k vytvoření této hry. / Thanks to **Prof. Jana Mynářová** for the idea and inspiration.
+- This work was supported in part by complimentary access to [Google Antigravity](https://antigravity.google/) (Ultra) and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.
+- Klínové glyfy / Cuneiform glyphs ([SIL OFL 1.1](https://openfontlicense.org/)): [OB-Freie](https://github.com/crzfub/OB-Freie) (Corvin R. Ziegeler / Institut für Altorientalistik, FU Berlin, aBZL) a [Noto Sans Cuneiform](https://github.com/notofonts/cuneiform) (Google).
+
+## Licence
+
+MIT © [Karel Berka](https://karelberka.github.io/)

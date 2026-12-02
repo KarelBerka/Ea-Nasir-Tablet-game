@@ -209,7 +209,25 @@
       </aside>
     </div>
 
-    <footer id="font-credit" class="text-center text-xs text-[var(--muted-foreground)] pt-1 pb-2"></footer>
+    <footer id="site-footer" class="pt-4 mt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span id="footer-app-name" class="font-semibold text-[var(--foreground)]"></span>
+          <span>·</span>
+          <span>
+            <span id="footer-author-label"></span>
+            <a href="https://karelberka.github.io/" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--primary)] hover:underline">Karel Berka</a>
+          </span>
+        </div>
+        <div id="footer-idea-credit" class="font-medium text-[var(--foreground)]"></div>
+      </div>
+      <p class="leading-relaxed opacity-90">
+        This work was supported in part by complimentary access to
+        <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] hover:underline font-medium">Google Antigravity</a>
+        (Ultra) and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.
+      </p>
+      <p id="font-credit" class="leading-relaxed opacity-85"></p>
+    </footer>
   </div>
 
   <!-- Mobile Notebook Modal -->
@@ -242,6 +260,8 @@
         scriptObTitle: 'Starobabylonská kurzíva z Uru (OB-Freie / aBZL)',
         scriptNoto: 'Unicode',
         scriptNotoTitle: 'Standardní Unicode klínové písmo (Noto Sans Cuneiform)',
+        footerAuthor: 'Autor:',
+        ideaCredit: '💡 Děkujeme prof. Janě Mynářové za ideu a inspiraci.',
         fontCredit: 'Klínové znaky (SIL OFL 1.1): Starobabylonské OB-Freie (FU Berlin / aBZL) & Noto Sans Cuneiform (Google).',
         notebookBtn: '📖 Zápisník',
         notebookTitle: '📖 Písařův zápisník',
@@ -459,6 +479,8 @@
         scriptObTitle: 'Old Babylonian cursive from Ur (OB-Freie / aBZL)',
         scriptNoto: 'Unicode',
         scriptNotoTitle: 'Standard Unicode cuneiform (Noto Sans Cuneiform)',
+        footerAuthor: 'Author:',
+        ideaCredit: '💡 Thanks to Prof. Jana Mynářová for the idea and inspiration.',
         fontCredit: 'Cuneiform glyphs (SIL OFL 1.1): Old Babylonian OB-Freie (FU Berlin / aBZL) & Noto Sans Cuneiform (Google).',
         notebookBtn: '📖 Notebook',
         notebookTitle: '📖 Scribe’s Notebook',
@@ -671,6 +693,8 @@
         scriptObTitle: 'Altbabylonische Kursive aus Ur (OB-Freie / aBZL)',
         scriptNoto: 'Unicode',
         scriptNotoTitle: 'Standard-Unicode-Keilschrift (Noto Sans Cuneiform)',
+        footerAuthor: 'Autor:',
+        ideaCredit: '💡 Dank an Prof. Jana Mynářová für die Idee und Inspiration.',
         fontCredit: 'Keilschriftzeichen (SIL OFL 1.1): Altbabylonisch OB-Freie (FU Berlin / aBZL) & Noto Sans Cuneiform (Google).',
         notebookBtn: '📖 Notizbuch',
         notebookTitle: '📖 Schreiber-Notizbuch',
@@ -883,6 +907,8 @@
         scriptObTitle: 'Cursive paléo-babylonienne d’Ur (OB-Freie / aBZL)',
         scriptNoto: 'Unicode',
         scriptNotoTitle: 'Cunéiforme Unicode standard (Noto Sans Cuneiform)',
+        footerAuthor: 'Auteur :',
+        ideaCredit: '💡 Merci à la prof. Jana Mynářová pour l’idée et l’inspiration.',
         fontCredit: 'Glyphes cunéiformes (SIL OFL 1.1) : Paléo-babylonien OB-Freie (FU Berlin / aBZL) & Noto Sans Cuneiform (Google).',
         notebookBtn: '📖 Carnet',
         notebookTitle: '📖 Carnet du scribe',
@@ -1573,6 +1599,12 @@
 
       const fc = document.getElementById('font-credit');
       if (fc) fc.textContent = t.fontCredit;
+      const fan = document.getElementById('footer-app-name');
+      if (fan) fan.textContent = t.appTitle;
+      const fal = document.getElementById('footer-author-label');
+      if (fal) fal.textContent = t.footerAuthor;
+      const fic = document.getElementById('footer-idea-credit');
+      if (fic) fic.textContent = t.ideaCredit;
 
       const kIcon = document.getElementById('karma-icon');
       const kLabel = document.getElementById('karma-label');
