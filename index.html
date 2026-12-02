@@ -6,6 +6,7 @@
   <title>Archiv Ea-nāṣira — Ur, ~1750 BCE</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%23b8814c%27/%3E%3Cpolygon points=%2710,8 22,12 10,16 13,12%27 fill=%27%233b200b%27/%3E%3Cpolygon points=%2724,6 32,6 28,34%27 fill=%27%233b200b%27/%3E%3Cpolygon points=%2710,22 22,26 10,30 13,26%27 fill=%27%233b200b%27/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="analytics.js" data-game="Ea-Nasir-Tablet-game" defer></script>
   <style>
     :root {
       --background: #f6f1e7;
@@ -1517,6 +1518,27 @@
     };
 
     const MISSION_IDS = [0, 1, 2, 3, 4, 6];
+    const ANALYTICS_LEVELS = {
+      0: 'mission1_receipt',
+      1: 'mission2_header',
+      2: 'mission3_stylus',
+      3: 'mission4_customers',
+      4: 'mission5_nanni',
+      6: 'sandbox'
+    };
+    const analyticsStarted = new Set();
+    function trackMissionStart(missionId) {
+      const lvl = ANALYTICS_LEVELS[missionId];
+      if (!lvl || analyticsStarted.has(missionId)) return;
+      analyticsStarted.add(missionId);
+      window.GameAnalytics && window.GameAnalytics.start(lvl);
+    }
+    function trackMissionComplete(missionId) {
+      const lvl = ANALYTICS_LEVELS[missionId];
+      if (!lvl) return;
+      trackMissionStart(missionId);
+      window.GameAnalytics && window.GameAnalytics.complete(lvl);
+    }
 
     // =========================================================================
     // 7. FEEDBACK RENDERER (TRANSLATES LIVE ON LANGUAGE SWITCH)
@@ -1553,6 +1575,7 @@
           state.selectedSignId = null;
           state.feedback = null;
           if (state.currentMission > 0 && state.lampElev > 0.3) state.lampElev = 0.2;
+          trackMissionStart(state.currentMission);
           renderAll();
         });
       });
@@ -1638,6 +1661,7 @@
           state.selectedSignId = null;
           state.feedback = null;
           if (target > 0 && state.lampElev > 0.35) state.lampElev = 0.2;
+          trackMissionStart(target);
           renderAll();
         });
       });
@@ -1792,8 +1816,8 @@
     function bindLampControls() {
       const angleEl = document.getElementById('lamp-angle-slider');
       const elevEl = document.getElementById('lamp-elev-slider');
-      if (angleEl) angleEl.addEventListener('input', e => { state.lampAngle = Number(e.target.value); updateClayLightingLive(); });
-      if (elevEl) elevEl.addEventListener('input', e => { state.lampElev = Number(e.target.value) / 100; updateClayLightingLive(); });
+      if (angleEl) angleEl.addEventListener('input', e => { trackMissionStart(state.currentMission); state.lampAngle = Number(e.target.value); updateClayLightingLive(); });
+      if (elevEl) elevEl.addEventListener('input', e => { trackMissionStart(state.currentMission); state.lampElev = Number(e.target.value) / 100; updateClayLightingLive(); });
     }
 
     function getLampCSSVars() {
@@ -1832,6 +1856,7 @@
     function bindSignButtons() {
       document.querySelectorAll('[data-sign-btn]').forEach(btn => {
         btn.addEventListener('click', () => {
+          trackMissionStart(state.currentMission);
           state.selectedSignId = btn.dataset.signBtn;
           playClaySound('press');
           renderAll();
@@ -1888,10 +1913,11 @@
         bindLampControls(); bindSignButtons(); bindNextMissionButtons();
         container.querySelectorAll('[data-m0-choice]').forEach(btn => {
           btn.addEventListener('click', () => {
+            trackMissionStart(0);
             const c = btn.dataset.m0Choice;
             if (c === 'wrong') { playClaySound('error'); state.feedback = { type: 'm0_wrong' }; renderAll(); return; }
             ['U', 'DIS', 'MANA', 'URUDU'].forEach(k => state.unlocked.add(k));
-            if (!state.completed[0]) { state.completed[0] = true; state.karma += (c === '13-honest' ? 1 : -1); }
+            if (!state.completed[0]) { state.completed[0] = true; state.karma += (c === '13-honest' ? 1 : -1); trackMissionComplete(0); }
             playClaySound('unlock'); state.feedback = { type: c === '13-honest' ? 'm0_honest' : 'm0_scam' }; renderAll();
           });
         });
@@ -1965,7 +1991,7 @@
           const { line1, line2, line3 } = state.missionState.m1Order;
           if (line1 === 'eanasir' && line2 === 'speak' && line3 === 'nanni') {
             ['ANA', 'EANASIR', 'QIBIMA', 'UMMA', 'NANNI'].forEach(k => state.unlocked.add(k));
-            if (!state.completed[1]) state.completed[1] = true;
+            if (!state.completed[1]) { state.completed[1] = true; trackMissionComplete(1); }
             playClaySound('unlock'); state.feedback = { type: 'm1_ok' };
           } else { playClaySound('error'); state.feedback = { type: 'm1_err' }; }
           renderAll();
@@ -2006,8 +2032,8 @@
         document.getElementById('submit-clay-btn').addEventListener('click', () => {
           const c = countWedges(state.missionState.m2Wedges);
           const val = c.W * 10 + c.V;
-          if (val === 12) { if (!state.completed[2]) { state.completed[2] = true; state.karma += 1; } playClaySound('unlock'); state.feedback = { type: 'm2_12' }; }
-          else if (val === 22) { if (!state.completed[2]) { state.completed[2] = true; state.karma -= 1; } playClaySound('unlock'); state.feedback = { type: 'm2_22' }; }
+          if (val === 12) { if (!state.completed[2]) { state.completed[2] = true; state.karma += 1; trackMissionComplete(2); } playClaySound('unlock'); state.feedback = { type: 'm2_12' }; }
+          else if (val === 22) { if (!state.completed[2]) { state.completed[2] = true; state.karma -= 1; trackMissionComplete(2); } playClaySound('unlock'); state.feedback = { type: 'm2_22' }; }
           else if (val === 0) { playClaySound('error'); state.feedback = { type: 'm2_0' }; }
           else { playClaySound('error'); state.feedback = { type: 'm2_other', val }; }
           renderAll();
@@ -2123,8 +2149,9 @@
               state.missionState.mcSolved[custDef.id] = ch;
               state.karma += (ch === 'honest' ? 1 : -1);
             }
-            if (Object.values(state.missionState.mcSolved).every(Boolean)) {
+            if (Object.values(state.missionState.mcSolved).every(Boolean) && !state.completed[3]) {
               state.completed[3] = true;
+              trackMissionComplete(3);
             }
             playClaySound('unlock');
             state.feedback = { type: 'mc_done', custId: custDef.id, choice: ch };
@@ -2218,7 +2245,7 @@
           if (verdict !== 'bad-copper') { playClaySound('error'); state.feedback = { type: 'm4_err_verdict' }; renderAll(); return; }
           if (!to) { playClaySound('error'); state.feedback = { type: 'm4_err_action' }; renderAll(); return; }
           ['NU', 'DUG', 'URUDU', 'ANA', 'EANASIR', 'QIBIMA', 'UMMA', 'NANNI'].forEach(k => state.unlocked.add(k));
-          if (!state.completed[4]) { state.completed[4] = true; state.karma += (to === 'refund' ? 2 : -1); }
+          if (!state.completed[4]) { state.completed[4] = true; state.karma += (to === 'refund' ? 2 : -1); trackMissionComplete(4); }
           playClaySound('unlock'); state.currentMission = 5; state.feedback = null; renderAll();
         });
         return;
@@ -2247,8 +2274,8 @@
             </div>
           </div>
         `;
-        document.getElementById('go-sandbox-btn').addEventListener('click', () => { state.currentMission = 6; renderAll(); });
-        document.getElementById('replay-btn').addEventListener('click', () => { state.currentMission = 0; state.feedback = null; state.selectedSignId = null; renderAll(); });
+        document.getElementById('go-sandbox-btn').addEventListener('click', () => { state.currentMission = 6; trackMissionStart(6); renderAll(); });
+        document.getElementById('replay-btn').addEventListener('click', () => { analyticsStarted.clear(); state.currentMission = 0; state.feedback = null; state.selectedSignId = null; trackMissionStart(0); renderAll(); });
         return;
       }
 
